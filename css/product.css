@@ -584,7 +584,7 @@
 }
 
 .related-card-visual {
-  height: 140px;
+  height: 200px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1063,6 +1063,10 @@
 
 /* Contenido encima de la foto */
 .hero-photo-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   position: relative;
   z-index: 5;
   padding: 32px 40px 40px;

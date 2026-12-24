@@ -365,7 +365,7 @@ ${hasPhotos ? `<link rel="preload" href="img/${photos[0]}" as="image" fetchprior
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
     <a href="../../" aria-label="Inicio - Desayunos Mañanitas">
-      <img src="../../img/logo-horizontal-rosado.png" alt="Desayunos Mañanitas" class="nav-logo" width="280" height="65" loading="eager">
+      <img src="../../img/logo-nav.webp" alt="Desayunos Mañanitas" class="nav-logo" width="127" height="65" loading="eager">
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="../../#catalogo">Catálogo</a></li>
@@ -380,6 +380,7 @@ ${hasPhotos ? `<link rel="preload" href="img/${photos[0]}" as="image" fetchprior
   </div>
 </nav>
 
+<main>
 ${heroHTML}
 ${lightboxHTML}
 
@@ -391,7 +392,7 @@ ${lightboxHTML}
       <!-- Columna izquierda: ¿Qué incluye? -->
       <div class="product-left">
         <div class="product-includes-title">¿Qué incluye?</div>
-        <div class="product-includes-subtitle">Todo lo que viene en tu pedido</div>
+        <h2 class="product-includes-subtitle">Todo lo que viene en tu pedido</h2>
         <ul class="product-includes-list">
           ${includesHTML}
         </ul>
@@ -466,6 +467,8 @@ ${lightboxHTML}
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
@@ -538,7 +541,7 @@ function buildRetiredHTML(product, related, photosMap) {
 </head>
 <body>
 <main class="product-retired">
-  <a href="../../" aria-label="Inicio - Desayunos Mañanitas"><img src="../../img/logo-horizontal-rosado.png" alt="Desayunos Mañanitas" class="nav-logo" width="280" height="65"></a>
+  <a href="../../" aria-label="Inicio - Desayunos Mañanitas"><img src="../../img/logo-nav.webp" alt="Desayunos Mañanitas" class="nav-logo" width="127" height="65"></a>
   <h1 class="section-title">El ${product.name} ya no está disponible</h1>
   <p class="section-desc">Lo retiramos del menú, pero tenemos otros desayunos de precio parecido.</p>
   <div class="product-related-grid">${cards}

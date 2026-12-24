@@ -22,9 +22,9 @@
   justify-content: space-between;
 }
 .nav-logo {
+  display: block;
   height: 65px;
-  max-width: 280px;
-  object-fit: contain;
+  width: auto;
   transition: transform 0.3s;
 }
 .nav-logo:hover { transform: scale(1.05); }

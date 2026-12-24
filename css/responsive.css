@@ -2,7 +2,7 @@
 @media (max-width: 768px) {
   /* Compacto: el hero y el botón "Ver los desayunos" quedan más cerca */
   .seasonal-banner { padding: 14px 16px; }
-  .seasonal-banner.is-on + .hero { padding-top: 24px; }
+  .seasonal-banner.is-on ~ .hero { padding-top: 24px; }
   .seasonal-content {
     flex-direction: column;
     text-align: center;
@@ -185,19 +185,47 @@
     width: 44px; height: 44px;
   }
 
-  /* ── Carrusel móvil: features ── */
+  /* Menos aire entre secciones: la página se recorre más rápido */
+  main > section:not(.hero):not(.seasonal-banner):not([class*="product-"]) { padding: 56px 16px; }
+  .section-header { margin-bottom: 32px; }
+  .section-title--handle { font-size: 1.45rem; }
+
+  /* Beneficios: 2 × 2, sin carrusel */
   .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .features-grid .feature-item { padding: 0; }
+
+  /* Domicilios: una fila por zona, se comparan de un vistazo */
+  .delivery-cards {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .delivery-card {
     display: flex;
-    flex-wrap: nowrap;
-    gap: 0;
-    transition: transform 0.4s cubic-bezier(0.25,1,0.5,1);
-    will-change: transform;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    text-align: left;
   }
-  .features-grid .feature-item {
-    min-width: 100%;
-    padding: 8px 24px;
-  }
-  .features-dots {
-    display: flex;
-  }
+  .delivery-icon { font-size: 1.4rem; margin: 0; }
+  .delivery-city { font-size: 1rem; margin: 0; }
+  .delivery-price { font-size: 1.1rem; margin-left: auto; }
+}
+
+/* En la portada móvil el botón flotante tapaba el texto; aparece al bajar (js/ui.js) */
+@media (max-width: 768px) {
+  .whatsapp-float { transition: opacity 0.25s, visibility 0.25s; }
+  .whatsapp-float.is-away { opacity: 0; visibility: hidden; }
+}
+
+/* Tablet: 3 columnas, las fotos no ocupan toda la pantalla */
+@media (min-width: 600px) and (max-width: 768px) {
+  .catalog-grid,
+  .occasions-grid,
+  .instagram-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .features-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-photo { aspect-ratio: 2 / 1; }
 }

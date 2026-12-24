@@ -91,6 +91,7 @@ Cada edición tiene:
 - Variables en `css/base.css` — usar siempre `var(--pink-deep)` etc., nunca hex directos en secciones generales
 - Contraste: texto blanco solo sobre `--pink-ink`/`--pink-ink-dark` (rosa) o `--wa-green`/`--wa-green-dark` (WhatsApp); `--pink-main` no da contraste para texto
 - Mensaje de WhatsApp de cada producto: plantilla con fecha, franja, barrio y mensaje de tarjeta (`waUrl` en `js/catalog.js` y `waLink` en `generate.js` — mantenerlos iguales)
+- El banner de temporada (`js/seasonal.js`) se carga justo después de su sección, no al final: así no empuja la página
 - Catálogo: tarjetas compactas, filtros por presupuesto (`data-filter="min-max"`), 12 visibles y botón "Ver más"
 - Tipografías: `Great Vibes` (títulos cursivos), `Playfair Display` (h1/h2), `Quicksand` (cuerpo)
 - Border radius: `var(--radius)` = 20px, `var(--radius-sm)` = 12px

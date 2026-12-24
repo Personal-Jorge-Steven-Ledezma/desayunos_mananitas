@@ -26,7 +26,10 @@
 
 * { margin:0; padding:0; box-sizing:border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px; /* alto del menú fijo: los títulos no quedan tapados */
+}
 
 body {
   font-family: 'Quicksand', sans-serif;
@@ -34,6 +37,7 @@ body {
   background: var(--pink-cream);
   overflow-x: hidden;
   line-height: 1.7;
+  font-variant-numeric: lining-nums; /* Playfair trae números antiguos: los precios se veían disparejos */
 }
 
 button, select { font-family: inherit; }

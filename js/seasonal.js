@@ -172,12 +172,12 @@
   }
 
   let countdownInterval;
-  function renderSeason(s) {
+  function renderSeason(s, instant) {
     const eventDate = new Date(currentYear, s.endMonth, s.endDay, 23, 59, 59);
 
     // Transición suave
-    banner.style.opacity = '0';
-    setTimeout(() => {
+    // (la primera vez se pinta de una: si no, el contenido llega tarde y empuja la página)
+    const paint = () => {
       banner.style.background = s.gradient;
       elEmoji.textContent   = s.emoji;
       elTitle.textContent   = s.title;
@@ -192,7 +192,13 @@
         elCta.setAttribute('rel', 'noopener');
       }
       banner.style.opacity = '1';
-    }, 180);
+    };
+    if (instant) {
+      paint();
+    } else {
+      banner.style.opacity = '0';
+      setTimeout(paint, 180);
+    }
 
     // Countdown
     clearInterval(countdownInterval);
@@ -234,9 +240,8 @@
   banner.style.display    = 'block';
   banner.classList.add('is-on');
   buildDots();
-  goTo(0);
+  renderSeason(visible[0], true);
   resetAuto();
-  document.querySelector('.hero').style.marginTop = '0';
 
   // Cerrar
   document.getElementById('seasonalClose').addEventListener('click', () => {
