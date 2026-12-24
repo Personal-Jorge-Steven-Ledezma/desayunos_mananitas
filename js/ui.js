@@ -56,11 +56,14 @@ document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 // ===== SMOOTH SCROLL =====
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function(e) {
+    const id = this.getAttribute('href').slice(1);
+    // "#" solo (logo) = volver al inicio; querySelector('#') lanza error
+    const target = id ? document.getElementById(id) : document.body;
+    if (!target) return;
     e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    // Sin 'behavior': el CSS decide (suave, o directo si prefieren menos movimiento)
+    if (id) target.scrollIntoView({ block: 'start' });
+    else window.scrollTo({ top: 0 });
   });
 });
 

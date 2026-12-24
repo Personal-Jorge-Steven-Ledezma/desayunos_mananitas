@@ -41,6 +41,11 @@ function isExpired(product) {
   return Boolean(product.until) && new Date() > new Date(`${product.until}T23:59:59`);
 }
 
+/** ¿Se ofrece hoy? (activo y sin edición vencida) — igual que isVisible en js/catalog.js */
+function isAvailable(product) {
+  return product.active !== false && !isExpired(product);
+}
+
 function formatPrice(n) {
   return '$' + n.toLocaleString('es-CO');
 }
@@ -54,6 +59,12 @@ function waLink(product) {
     'Barrio o municipio: \n' +
     'Mensaje para la tarjeta: '
   );
+  return `https://wa.me/${WA_NUMBER}?text=${text}`;
+}
+
+// Ediciones terminadas: se consulta disponibilidad en vez de pedir directo
+function waAskLink(product) {
+  const text = encodeURIComponent(`Hola, vi el ${product.name} en la página. ¿Todavía lo pueden preparar o me recomiendan algo parecido?`);
   return `https://wa.me/${WA_NUMBER}?text=${text}`;
 }
 
@@ -98,6 +109,9 @@ function getRelated(product, allProducts) {
 // ── Template HTML ────────────────────────────────────────────────────────────
 
 function buildHTML(product, related, photos, photosMap) {
+  const expired  = isExpired(product);
+  const orderUrl = expired ? waAskLink(product) : waLink(product);
+  const orderCta = expired ? 'Consultar por WhatsApp' : 'Pedir por WhatsApp';
   const descText = product.includes.slice(0, 3).join(', ');
   const canonicalUrl = `${BASE_URL}/productos/${product.id}/`;
 
@@ -125,8 +139,8 @@ function buildHTML(product, related, photos, photosMap) {
       <span class="product-hero-price-note">+ domicilio</span>
     </div>
     ${product.priceAlt ? `<p class="product-hero-price-alt">Sin libro de citas: ${formatPrice(product.priceAlt)}</p>` : ''}
-    <a href="${waLink(product)}" class="btn-wa-hero" target="_blank" rel="noopener">
-      ${WA_SVG} Pedir por WhatsApp
+    <a href="${orderUrl}" class="btn-wa-hero" target="_blank" rel="noopener">
+      ${WA_SVG} ${orderCta}
     </a>
   </div>
 </section>` :
@@ -153,14 +167,14 @@ function buildHTML(product, related, photos, photosMap) {
 
   // ── Lightbox (siempre presente si hay fotos) ─────────────────
   const lightboxHTML = hasPhotos ? `
-<div class="gallery-lightbox" id="galleryLightbox">
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Fotos de ${product.name}">
   <div class="lightbox-overlay" id="lightboxOverlay"></div>
   <div class="lightbox-content">
-    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar fotos">✕</button>
     <img alt="${product.name}" class="lightbox-img" id="lightboxImg">
     ${photos.length > 1 ? `
-    <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
-    <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>` : ''}
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Foto siguiente">›</button>` : ''}
   </div>
 </div>
 <script>
@@ -347,9 +361,6 @@ ${hasPhotos ? `<link rel="preload" href="img/${photos[0]}" as="image" fetchprior
 </head>
 <body>
 
-<!-- Scroll progress -->
-<div class="scroll-progress" id="scrollProgress"></div>
-
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
@@ -398,7 +409,9 @@ ${lightboxHTML}
         <!-- Galería de fotos -->
         <div class="product-gallery-panel">
           <div class="gallery-main" id="galleryMain">
-            <img src="img/${photos[0]}" alt="${product.name}" class="gallery-main-img" id="galleryMainImg" loading="eager" fetchpriority="high" decoding="async">
+            <button type="button" class="gallery-open" id="galleryOpen" aria-label="Ampliar foto de ${product.name}">
+              <img src="img/${photos[0]}" alt="${product.name}" class="gallery-main-img" id="galleryMainImg" loading="eager" fetchpriority="high" decoding="async">
+            </button>
             ${photos.length > 1 ? `
             <button class="gallery-arrow gallery-prev" id="galleryPrev" aria-label="Anterior">‹</button>
             <button class="gallery-arrow gallery-next" id="galleryNext" aria-label="Siguiente">›</button>
@@ -415,9 +428,9 @@ ${lightboxHTML}
 
         <!-- Acción: un solo botón + compartir compacto -->
         <div class="product-action-panel">
-          <a href="${waLink(product)}" class="btn-wa-product" target="_blank" rel="noopener">
+          <a href="${orderUrl}" class="btn-wa-product" target="_blank" rel="noopener">
             ${WA_SVG}
-            Pedir por WhatsApp
+            ${orderCta}
           </a>
           ${seasonHTML}
           ${deliveryHTML}
@@ -426,8 +439,8 @@ ${lightboxHTML}
           </a>
           <div class="product-share-row">
             <span class="product-share-label">Compartir</span>
-            <a href="${waShareLink(product)}" class="share-icon-btn" target="_blank" rel="noopener" title="Compartir por WhatsApp">💬</a>
-            <button class="share-icon-btn" id="shareCopyBtn" title="Copiar enlace">🔗</button>
+            <a href="${waShareLink(product)}" class="share-icon-btn" target="_blank" rel="noopener" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">💬</a>
+            <button class="share-icon-btn" id="shareCopyBtn" title="Copiar enlace" aria-label="Copiar enlace">🔗</button>
           </div>
         </div>
 
@@ -447,7 +460,7 @@ ${lightboxHTML}
     ${relatedHTML}
   </div>
   <div class="product-related-cta">
-    <a href="https://www.desayunosmananitas.com/#catalogo" class="related-catalog-btn">
+    <a href="../../#catalogo" class="related-catalog-btn">
       ✨ Ver todo el catálogo
     </a>
   </div>
@@ -478,8 +491,8 @@ ${lightboxHTML}
     <span class="sticky-price">${formatPrice(product.price)}</span>
     <span class="sticky-price-note">+ domicilio</span>
   </div>
-  <a href="${waLink(product)}" class="sticky-wa-btn" target="_blank" rel="noopener">
-    ${WA_SVG} Pedir por WhatsApp
+  <a href="${orderUrl}" class="sticky-wa-btn" target="_blank" rel="noopener">
+    ${WA_SVG} ${orderCta}
   </a>
 </div>
 
@@ -489,6 +502,61 @@ ${lightboxHTML}
 <script src="../../js/product-page.js"></script>
 </body>
 </html>`;
+}
+
+/** Página de un producto despublicado: el enlace viejo sigue sirviendo y lleva a opciones vigentes */
+function buildRetiredHTML(product, related, photosMap) {
+  const cards = related.map(r => `
+    <a href="../${r.id}/" class="related-card visible">
+      <div class="related-card-visual"${photosMap[r.id] ? '' : ` style="background: ${r.gradient}"`}>
+        ${photosMap[r.id] ? `<img src="../../${photosMap[r.id]}" alt="" class="related-card-photo" loading="lazy" decoding="async">` : `<span class="related-card-emoji">${r.emoji}</span>`}
+      </div>
+      <div class="related-card-body">
+        <div class="related-card-name">${r.name}</div>
+        <div class="related-card-footer">
+          <span class="related-card-price">${formatPrice(r.price)}</span>
+          <span class="related-card-cta">Ver más →</span>
+        </div>
+      </div>
+    </a>`).join('');
+
+  return `<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${product.name} ya no está disponible | Desayunos Mañanitas</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/x-icon" href="../../img/favicon.ico">
+<meta name="theme-color" content="#c4507a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@400;500;600;700&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<link rel="stylesheet" href="../../css/sections.css">
+<link rel="stylesheet" href="../../css/responsive.css">
+<link rel="stylesheet" href="../../css/product.css">
+</head>
+<body>
+<main class="product-retired">
+  <a href="../../" aria-label="Inicio - Desayunos Mañanitas"><img src="../../img/logo-horizontal-rosado.png" alt="Desayunos Mañanitas" class="nav-logo" width="280" height="65"></a>
+  <h1 class="section-title">El ${product.name} ya no está disponible</h1>
+  <p class="section-desc">Lo retiramos del menú, pero tenemos otros desayunos de precio parecido.</p>
+  <div class="product-related-grid">${cards}
+  </div>
+  <a href="../../#catalogo" class="related-catalog-btn">Ver todos los desayunos</a>
+  <a href="${WA_INFO}" class="hero-link" target="_blank" rel="noopener">o escríbenos por WhatsApp</a>
+</main>
+</body>
+</html>`;
+}
+
+/** Reemplaza lo que haya entre dos marcas de un archivo; falla si las marcas no están */
+function replaceBetween(file, start, end, content) {
+  const src = fs.readFileSync(file, 'utf8');
+  const a = src.indexOf(start);
+  const b = src.indexOf(end, a);
+  if (a === -1 || b === -1) throw new Error(`No encuentro las marcas "${start}" en ${path.basename(file)}`);
+  fs.writeFileSync(file, src.slice(0, a + start.length) + content + src.slice(b), 'utf8');
 }
 
 // ── Main ─────────────────────────────────────────────────────────────────────
@@ -526,6 +594,50 @@ activeProducts.forEach(product => {
   console.log(`✓ productos/${product.id}/${photoInfo}`);
   generated++;
 });
+
+// Productos despublicados (active: false): página de aviso con los 3 vigentes de precio más cercano
+const available = PRODUCTS.filter(isAvailable);
+PRODUCTS.filter(p => p.active === false).forEach(product => {
+  const dir = path.join(OUTPUT_DIR, product.id);
+  if (!fs.existsSync(dir)) return;
+  const similar = [...available]
+    .sort((a, b) => Math.abs(a.price - product.price) - Math.abs(b.price - product.price))
+    .slice(0, 3);
+  fs.writeFileSync(path.join(dir, 'index.html'), buildRetiredHTML(product, similar, photosMap), 'utf8');
+  console.log(`– productos/${product.id}/ (despublicado)`);
+});
+
+// Datos estructurados del catálogo en el home: solo lo que se puede pedir hoy
+const catalogSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Catálogo de Desayunos y Brunch a Domicilio Cali',
+  numberOfItems: available.length,
+  itemListElement: available.map(p => ({
+    '@type': 'Offer',
+    price: p.price,
+    priceCurrency: 'COP',
+    availability: 'https://schema.org/InStock',
+    url: `${BASE_URL}/productos/${p.id}/`,
+    itemOffered: { '@type': 'Product', name: p.name },
+  })),
+}, null, 2);
+replaceBetween(path.join(ROOT, 'index.html'), '<!-- catalogo-schema:inicio -->', '<!-- catalogo-schema:fin -->',
+  `\n<script type="application/ld+json">\n${catalogSchema}\n</script>\n`);
+
+// Sitemap: quita los despublicados y agrega los nuevos (conserva las fechas de los demás)
+const sitemapFile = path.join(ROOT, 'sitemap.xml');
+let sitemap = fs.readFileSync(sitemapFile, 'utf8');
+PRODUCTS.forEach(p => {
+  const loc = `<loc>${BASE_URL}/productos/${p.id}/</loc>`;
+  if (p.active === false) {
+    sitemap = sitemap.replace(new RegExp(`  <url>\\s*${loc}[\\s\\S]*?</url>\\n\\n?`), '');
+  } else if (isAvailable(p) && !sitemap.includes(loc)) {
+    const today = new Date().toISOString().slice(0, 10);
+    sitemap = sitemap.replace('</urlset>', `  <url>\n    ${loc}\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.85</priority>\n  </url>\n\n</urlset>`);
+  }
+});
+fs.writeFileSync(sitemapFile, sitemap, 'utf8');
 
 // Generar js/photos-map.js para que catalog.js muestre fotos en el catálogo
 const mapContent = `// Generado automáticamente por generate.js — no editar\nvar PHOTOS_MAP = ${JSON.stringify(photosMap, null, 2)};\n`;

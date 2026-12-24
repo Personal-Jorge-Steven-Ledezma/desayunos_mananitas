@@ -6,12 +6,12 @@
       id: 'dia-nino',
       name: 'Día del Niño',
       startMonth: 3, startDay: 10,
-      endMonth: 3, endDay: 25,
-      emoji: '🍄',
-      title: '🎮 Mario Bros Galaxy · Día del Niño 2026',
-      desc: 'Desayunos temáticos especiales para el 25 de abril. ¡Reserva el tuyo!',
-      ctaText: '⭐ Ver desayunos del Día del Niño',
-      ctaUrl: '#dia-nino',
+      endMonth: 3, endDay: null,
+      emoji: '🎈',
+      title: '¡Se acerca el Día del Niño!',
+      desc: 'Desayunos sorpresa para los más pequeños. ¡Reserva el tuyo!',
+      ctaText: '⭐ Pedir para el Día del Niño',
+      ctaUrl: 'https://wa.me/573045236602?text=Hola%2C%20quiero%20pedir%20un%20desayuno%20para%20el%20D%C3%ADa%20del%20Ni%C3%B1o',
       gradient: 'linear-gradient(135deg, #0a0a3a, #1a1a6e, #2d2d9f)',
     },
     {
@@ -20,9 +20,9 @@
       startMonth: 3, startDay: 9,
       endMonth: 4, endDay: null,
       emoji: '👩‍👧‍👦',
-      title: '¡Sorprende a Mamá este 10 de mayo!',
+      title: '¡Sorprende a Mamá en su día!',
       desc: 'Tenemos desayunos especiales para ella. Reserva con tiempo y llegamos desde las 5:30 a.m.',
-      ctaText: '💖 Ver desayunos para Mamá',
+      ctaText: '💖 Pedir para Mamá',
       ctaUrl: 'https://wa.me/573045236602?text=Hola%2C%20quiero%20pedir%20un%20desayuno%20para%20el%20D%C3%ADa%20de%20la%20Madre%20%F0%9F%92%96',
       gradient: 'linear-gradient(135deg, #880e4f, #c2185b, #f06292)',
     },
@@ -107,9 +107,12 @@
   }
 
   const currentYear = new Date().getFullYear();
+  const lastApril = new Date(currentYear, 4, 0);
+  const childDay  = lastApril.getDate() - ((lastApril.getDay() + 1) % 7); // último sábado de abril
   const motherDay = getNthDayOfMonth(currentYear, 4, 0, 2);
   const fatherDay = getNthDayOfMonth(currentYear, 5, 0, 3);
   const amorDay   = getNthDayOfMonth(currentYear, 8, 6, 3);
+  seasons.find(s => s.id === 'dia-nino').endDay     = childDay;
   seasons.find(s => s.id === 'dia-madre').endDay    = motherDay;
   seasons.find(s => s.id === 'dia-padre').endDay    = fatherDay;
   seasons.find(s => s.id === 'amor-amistad').endDay = amorDay;
@@ -229,6 +232,7 @@
   // Iniciar
   banner.style.transition = 'opacity 0.18s ease, background 0.4s ease';
   banner.style.display    = 'block';
+  banner.classList.add('is-on');
   buildDots();
   goTo(0);
   resetAuto();
@@ -246,6 +250,7 @@
       goTo(current + 1);
     } else {
       banner.style.display = 'none';
+      banner.classList.remove('is-on'); // el hero recupera el espacio del menú
       clearInterval(autoTimer);
       clearInterval(countdownInterval);
     }

@@ -25,14 +25,14 @@ node generate.js
 
 Si no se corren las miniaturas, `generate.js` usa la foto original (funciona, pero el catálogo pesa más).
 
-Esto regenera todas las páginas individuales y actualiza `js/photos-map.js`. **Nunca editar `productos/[id]/index.html` directamente** — se sobreescribe con `generate.js`.
+Esto regenera todas las páginas individuales y actualiza `js/photos-map.js`, `sitemap.xml` y el catálogo en datos estructurados de `index.html` (entre las marcas `catalogo-schema`). **Nunca editar `productos/[id]/index.html` directamente** — se sobreescribe con `generate.js`.
 
 ## Estructura de un producto en products.js
 
 ```javascript
 {
   id: 'slug-unico',          // coincide exactamente con la carpeta productos/[id]/
-  active: true,
+  active: true,              // false = despublicado (ver "Despublicar un producto")
   until: '2026-05-10',       // opcional: después de esa fecha sale del catálogo y su página muestra "edición terminada" 
   name: 'Nombre del Producto',
   price: 100000,             // COP sin puntos ni formato
@@ -46,6 +46,15 @@ Esto regenera todas las páginas individuales y actualiza `js/photos-map.js`. **
   gradient: 'linear-gradient(135deg, #xxx, #yyy)',
 }
 ```
+
+## Despublicar un producto
+
+1. Poner `active: false` en `js/products.js` (y "Activo: NO" en el Excel, o `import-excel.js` lo vuelve a publicar)
+2. Correr `node generate.js`: lo saca del catálogo, relacionados, `sitemap.xml` y datos estructurados del home,
+   y deja en su enlace un aviso de "ya no está disponible" (noindex) con 3 opciones de precio parecido
+3. Quitarlo de `llms.txt` y ajustar el número de opciones
+
+Para volver a publicarlo: `active: true` y `node generate.js`.
 
 ## Estructura de carpeta de producto
 

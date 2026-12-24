@@ -165,9 +165,6 @@
 </head>
 <body>
 
-<!-- Scroll progress -->
-<div class="scroll-progress" id="scrollProgress"></div>
-
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
@@ -210,14 +207,14 @@
   </div>
 </section>
 
-<div class="gallery-lightbox" id="galleryLightbox">
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Fotos de Petit Brunch">
   <div class="lightbox-overlay" id="lightboxOverlay"></div>
   <div class="lightbox-content">
-    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar fotos">✕</button>
     <img alt="Petit Brunch" class="lightbox-img" id="lightboxImg">
     
-    <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
-    <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Foto siguiente">›</button>
   </div>
 </div>
 <script>
@@ -255,7 +252,9 @@
         <!-- Galería de fotos -->
         <div class="product-gallery-panel">
           <div class="gallery-main" id="galleryMain">
-            <img src="img/WhatsApp%20Image%202026-04-12%20at%203.04.39%20PM.jpeg" alt="Petit Brunch" class="gallery-main-img" id="galleryMainImg" loading="eager" fetchpriority="high" decoding="async">
+            <button type="button" class="gallery-open" id="galleryOpen" aria-label="Ampliar foto de Petit Brunch">
+              <img src="img/WhatsApp%20Image%202026-04-12%20at%203.04.39%20PM.jpeg" alt="Petit Brunch" class="gallery-main-img" id="galleryMainImg" loading="eager" fetchpriority="high" decoding="async">
+            </button>
             
             <button class="gallery-arrow gallery-prev" id="galleryPrev" aria-label="Anterior">‹</button>
             <button class="gallery-arrow gallery-next" id="galleryNext" aria-label="Siguiente">›</button>
@@ -292,8 +291,8 @@
           </a>
           <div class="product-share-row">
             <span class="product-share-label">Compartir</span>
-            <a href="https://wa.me/?text=%C2%A1Mira%20este%20incre%C3%ADble%20desayuno%20sorpresa!%20%F0%9F%8E%81%0APetit%20Brunch%20por%20%24100.000%0Ahttps%3A%2F%2Fwww.desayunosmananitas.com%2Fproductos%2Fpetit-brunch%2F" class="share-icon-btn" target="_blank" rel="noopener" title="Compartir por WhatsApp">💬</a>
-            <button class="share-icon-btn" id="shareCopyBtn" title="Copiar enlace">🔗</button>
+            <a href="https://wa.me/?text=%C2%A1Mira%20este%20incre%C3%ADble%20desayuno%20sorpresa!%20%F0%9F%8E%81%0APetit%20Brunch%20por%20%24100.000%0Ahttps%3A%2F%2Fwww.desayunosmananitas.com%2Fproductos%2Fpetit-brunch%2F" class="share-icon-btn" target="_blank" rel="noopener" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">💬</a>
+            <button class="share-icon-btn" id="shareCopyBtn" title="Copiar enlace" aria-label="Copiar enlace">🔗</button>
           </div>
         </div>
 
@@ -311,32 +310,6 @@
   </div>
   <div class="product-related-grid">
     
-    <a href="../../productos/brunch-el-rey-del-cafe/" class="related-card fade-related">
-      <div class="related-card-visual" style="">
-        <img src="../../productos/brunch-el-rey-del-cafe/img/thumb/WhatsApp%20Image%202026-04-12%20at%201.56.16%20PM.webp" alt="Brunch El rey del café" class="related-card-photo" loading="lazy" decoding="async"><div class="related-card-photo-overlay"></div>
-      </div>
-      <div class="related-card-body">
-        <div class="related-card-name">Brunch El rey del café</div>
-        <div class="related-card-includes">Sándwich de Croissant con jamón, queso mozzarella, lechuga y dip de la casa. · Bebida natural</div>
-        <div class="related-card-footer">
-          <span class="related-card-price">$80.000</span>
-          <span class="related-card-cta">Ver más →</span>
-        </div>
-      </div>
-    </a>
-    <a href="../../productos/brunch-express/" class="related-card fade-related">
-      <div class="related-card-visual" style="">
-        <img src="../../productos/brunch-express/img/thumb/WhatsApp%20Image%202026-04-12%20at%201.59.10%20PM-1.webp" alt="Brunch Express" class="related-card-photo" loading="lazy" decoding="async"><div class="related-card-photo-overlay"></div>
-      </div>
-      <div class="related-card-body">
-        <div class="related-card-name">Brunch Express</div>
-        <div class="related-card-includes">Sándwich de Croissant con jamón, queso mozzarella, lechuga y dip de la casa. · Bebida natural</div>
-        <div class="related-card-footer">
-          <span class="related-card-price">$90.000</span>
-          <span class="related-card-cta">Ver más →</span>
-        </div>
-      </div>
-    </a>
     <a href="../../productos/brunch-capitulo-de-pelicula/" class="related-card fade-related">
       <div class="related-card-visual" style="">
         <img src="../../productos/brunch-capitulo-de-pelicula/img/thumb/WhatsApp%20Image%202026-04-12%20at%2012.19.59%20PM.webp" alt="Brunch Capítulo de Película" class="related-card-photo" loading="lazy" decoding="async"><div class="related-card-photo-overlay"></div>
@@ -350,9 +323,35 @@
         </div>
       </div>
     </a>
+    <a href="../../productos/brunch-capitulo-de-amor/" class="related-card fade-related">
+      <div class="related-card-visual" style="">
+        <img src="../../productos/brunch-capitulo-de-amor/img/thumb/WhatsApp%20Image%202026-04-12%20at%2012.15.01%20PM.webp" alt="Brunch Capítulo de Amor" class="related-card-photo" loading="lazy" decoding="async"><div class="related-card-photo-overlay"></div>
+      </div>
+      <div class="related-card-body">
+        <div class="related-card-name">Brunch Capítulo de Amor</div>
+        <div class="related-card-includes">Sándwich con jamón, queso sabana de Alpina, vegetales y dip de la casa · Bebida natural o café en leche</div>
+        <div class="related-card-footer">
+          <span class="related-card-price">$100.000</span>
+          <span class="related-card-cta">Ver más →</span>
+        </div>
+      </div>
+    </a>
+    <a href="../../productos/royal-brunch/" class="related-card fade-related">
+      <div class="related-card-visual" style="">
+        <img src="../../productos/royal-brunch/img/thumb/WhatsApp%20Image%202026-04-12%20at%203.11.55%20PM%20(1).webp" alt="Royal Brunch" class="related-card-photo" loading="lazy" decoding="async"><div class="related-card-photo-overlay"></div>
+      </div>
+      <div class="related-card-body">
+        <div class="related-card-name">Royal Brunch</div>
+        <div class="related-card-includes">Wrap de huevitos, jamón, queso mozzarella y salami. · Bebida natural y caliente</div>
+        <div class="related-card-footer">
+          <span class="related-card-price">$150.000</span>
+          <span class="related-card-cta">Ver más →</span>
+        </div>
+      </div>
+    </a>
   </div>
   <div class="product-related-cta">
-    <a href="https://www.desayunosmananitas.com/#catalogo" class="related-catalog-btn">
+    <a href="../../#catalogo" class="related-catalog-btn">
       ✨ Ver todo el catálogo
     </a>
   </div>

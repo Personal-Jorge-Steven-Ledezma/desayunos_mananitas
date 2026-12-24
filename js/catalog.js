@@ -19,6 +19,17 @@
   var activeSort   = 'default';
   var showAll      = false;
 
+  // Al volver de un desayuno se conserva el filtro, el orden y el "Ver más"
+  var STATE_KEY = 'catalogo';
+  function saveState() {
+    try {
+      sessionStorage.setItem(STATE_KEY, JSON.stringify({ filter: activeFilter, sort: activeSort, all: showAll }));
+    } catch (e) { /* almacenamiento bloqueado: el catálogo funciona igual */ }
+  }
+  function readState() {
+    try { return JSON.parse(sessionStorage.getItem(STATE_KEY)) || {}; } catch (e) { return {}; }
+  }
+
   var WA_ICON = '<svg class="wa-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.4 1.4h.1A11.8 11.8 0 0 0 20.5 3.5z"/></svg>';
 
   function formatPrice(n) {
@@ -137,14 +148,19 @@
     }
   }
 
-  function setFilter(value) {
+  function markFilter(value) {
     activeFilter = value;
-    showAll = false;
     filters.forEach(function (b) {
       var on = b.dataset.filter === value;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+  }
+
+  function setFilter(value) {
+    showAll = false;
+    markFilter(value);
+    saveState();
     render();
   }
 
@@ -156,6 +172,7 @@
     moreBtn.addEventListener('click', function () {
       var first = grid.children.length;
       showAll = true;
+      saveState();
       render();
       // Lleva el foco a la primera tarjeta nueva para no perder el lugar
       var next = grid.children[first] && grid.children[first].querySelector('.card-name a');
@@ -167,9 +184,18 @@
   if (sortSel) {
     sortSel.addEventListener('change', function () {
       activeSort = sortSel.value;
+      saveState();
       render();
     });
   }
+
+  var saved = readState();
+  if (filters.some(function (b) { return b.dataset.filter === saved.filter; })) markFilter(saved.filter);
+  if (sortSel) {
+    if (saved.sort === 'asc' || saved.sort === 'desc') activeSort = saved.sort;
+    sortSel.value = activeSort;
+  }
+  showAll = saved.all === true;
 
   updateCounts();
   render();

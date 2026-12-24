@@ -50,11 +50,13 @@ document.addEventListener('DOMContentLoaded', () => {
     copyBtn.addEventListener('click', () => {
       navigator.clipboard.writeText(window.location.href).then(() => {
         const orig = copyBtn.innerHTML;
-        copyBtn.innerHTML = '✓ ¡Copiado!';
-        copyBtn.style.background = '#25D366';
+        copyBtn.textContent = '✓';
+        copyBtn.setAttribute('aria-label', 'Enlace copiado');
+        copyBtn.style.background = 'var(--wa-green)';
         copyBtn.style.color = 'white';
         setTimeout(() => {
           copyBtn.innerHTML = orig;
+          copyBtn.setAttribute('aria-label', 'Copiar enlace');
           copyBtn.style.background = '';
           copyBtn.style.color = '';
         }, 2000);
@@ -66,7 +68,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const confettiColors = ['#e8829e', '#c4507a', '#c9a96e', '#f48fb1', '#ffffff'];
   const confettiSymbols = ['♥', '✦', '✿', '★', '♡'];
 
-  for (let i = 0; i < 20; i++) {
+  const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (let i = 0; i < (lessMotion ? 0 : 20); i++) {
     setTimeout(() => {
       const el = document.createElement('span');
       el.className = 'confetti-piece';
@@ -97,7 +100,18 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        toggle.click();
+        toggle.focus();
+      }
+    });
   }
+
+  // Edición de temporada terminada: muestra el aviso (la página se generó antes de la fecha)
+  document.querySelectorAll('.product-season-note[data-until]').forEach(el => {
+    if (new Date() > new Date(el.dataset.until + 'T23:59:59')) el.hidden = false;
+  });
 
   // ── Ken Burns en la foto del hero ────────────────────────────
   const heroBg = document.getElementById('heroBg');
@@ -108,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (photos.length === 0) return;
 
   const galleryMain    = document.getElementById('galleryMain');
+  const galleryOpen    = document.getElementById('galleryOpen');
   const galleryMainImg = document.getElementById('galleryMainImg');
   const galleryIdx     = document.getElementById('galleryIdx');
   const galleryPrev    = document.getElementById('galleryPrev');
@@ -159,12 +174,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lbImg.src = photos[current];
       lightbox.classList.add('open');
       document.body.style.overflow = 'hidden';
+      lbClose && lbClose.focus();
     }
   });
 
   // Cerrar lightbox
   function closeLightbox() {
-    lightbox && lightbox.classList.remove('open');
+    if (!lightbox || !lightbox.classList.contains('open')) return;
+    lightbox.classList.remove('open');
+    galleryOpen && galleryOpen.focus({ preventScroll: true });
     document.body.style.overflow = '';
   }
   lbClose   && lbClose.addEventListener('click', closeLightbox);
@@ -179,6 +197,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape')     closeLightbox();
   });
 
+  // Con las fotos ampliadas, Tab no se sale de los botones de la ventana
+  lightbox && lightbox.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const btns  = Array.from(lightbox.querySelectorAll('button'));
+    const first = btns[0], last = btns[btns.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
   // Swipe táctil
   function addSwipe(el, onLeft, onRight) {
     let sx = 0;
@@ -190,10 +217,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   galleryMain && addSwipe(galleryMain, () => goTo(current + 1), () => goTo(current - 1));
   lightbox    && addSwipe(lightbox,    () => goTo(current + 1), () => goTo(current - 1));
-
-  // Edición de temporada terminada: muestra el aviso (la página se generó antes de la fecha)
-  document.querySelectorAll('.product-season-note[data-until]').forEach(el => {
-    if (new Date() > new Date(el.dataset.until + 'T23:59:59')) el.hidden = false;
-  });
 
 });

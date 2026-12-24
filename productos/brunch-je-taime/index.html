@@ -165,9 +165,6 @@
 </head>
 <body>
 
-<!-- Scroll progress -->
-<div class="scroll-progress" id="scrollProgress"></div>
-
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
@@ -210,14 +207,14 @@
   </div>
 </section>
 
-<div class="gallery-lightbox" id="galleryLightbox">
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Fotos de Brunch Je t'aime">
   <div class="lightbox-overlay" id="lightboxOverlay"></div>
   <div class="lightbox-content">
-    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar fotos">✕</button>
     <img alt="Brunch Je t'aime" class="lightbox-img" id="lightboxImg">
     
-    <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
-    <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Foto siguiente">›</button>
   </div>
 </div>
 <script>
@@ -256,7 +253,9 @@
         <!-- Galería de fotos -->
         <div class="product-gallery-panel">
           <div class="gallery-main" id="galleryMain">
-            <img src="img/WhatsApp%20Image%202026-04-12%20at%202.08.18%20PM%20(1).jpeg" alt="Brunch Je t'aime" class="gallery-main-img" id="galleryMainImg" loading="eager" fetchpriority="high" decoding="async">
+            <button type="button" class="gallery-open" id="galleryOpen" aria-label="Ampliar foto de Brunch Je t'aime">
+              <img src="img/WhatsApp%20Image%202026-04-12%20at%202.08.18%20PM%20(1).jpeg" alt="Brunch Je t'aime" class="gallery-main-img" id="galleryMainImg" loading="eager" fetchpriority="high" decoding="async">
+            </button>
             
             <button class="gallery-arrow gallery-prev" id="galleryPrev" aria-label="Anterior">‹</button>
             <button class="gallery-arrow gallery-next" id="galleryNext" aria-label="Siguiente">›</button>
@@ -308,8 +307,8 @@
           </a>
           <div class="product-share-row">
             <span class="product-share-label">Compartir</span>
-            <a href="https://wa.me/?text=%C2%A1Mira%20este%20incre%C3%ADble%20desayuno%20sorpresa!%20%F0%9F%8E%81%0ABrunch%20Je%20t'aime%20por%20%24280.000%0Ahttps%3A%2F%2Fwww.desayunosmananitas.com%2Fproductos%2Fbrunch-je-taime%2F" class="share-icon-btn" target="_blank" rel="noopener" title="Compartir por WhatsApp">💬</a>
-            <button class="share-icon-btn" id="shareCopyBtn" title="Copiar enlace">🔗</button>
+            <a href="https://wa.me/?text=%C2%A1Mira%20este%20incre%C3%ADble%20desayuno%20sorpresa!%20%F0%9F%8E%81%0ABrunch%20Je%20t'aime%20por%20%24280.000%0Ahttps%3A%2F%2Fwww.desayunosmananitas.com%2Fproductos%2Fbrunch-je-taime%2F" class="share-icon-btn" target="_blank" rel="noopener" title="Compartir por WhatsApp" aria-label="Compartir por WhatsApp">💬</a>
+            <button class="share-icon-btn" id="shareCopyBtn" title="Copiar enlace" aria-label="Copiar enlace">🔗</button>
           </div>
         </div>
 
@@ -368,7 +367,7 @@
     </a>
   </div>
   <div class="product-related-cta">
-    <a href="https://www.desayunosmananitas.com/#catalogo" class="related-catalog-btn">
+    <a href="../../#catalogo" class="related-catalog-btn">
       ✨ Ver todo el catálogo
     </a>
   </div>

@@ -13,18 +13,13 @@ Somos un servicio de desayunos sorpresa a domicilio en Cali (Colombia). Ofrecemo
 
 ## Catálogo de productos
 
-Ofrecemos 36 opciones de desayuno organizadas en categorías:
+Ofrecemos 22 opciones de desayuno organizadas en categorías:
 
 ### Categoría Clásico / Económico (hasta $120.000 COP)
 - **Mini Brunch** ($75.000): Sándwich de croissant, bebida natural, parfait con yogurt, cupcake
-- **Brunch El Rey del Café** ($80.000): Sándwich de croissant, bebida natural, manzana verde, cupcake, waffles — especial para Papá
-- **Brunch Express** ($90.000): Sándwich de croissant, bebida natural, manzana verde, cupcake, waffles
 - **Brunch Capítulo de Película** ($95.000): Croissant, parfait, bebida, brownie, palomitas
 - **Petit Brunch** ($100.000): Sándwich de croissant, parfait, brownie, cupcake decorado
 - **Brunch Capítulo de Amor** ($100.000): Croissant, parfait, bebida, brownie, cupcake
-- **Brunch Brisa de Ternura** ($110.000): Croissant, parfait, bebida, brownie, cupcake, galleta
-- **Princesa Peach: Dulce Galaxy** ($80.000): Perro infantil, mini dona, yogurt, fresones, cajita de ganchitos y moñas, tarjeta — Edición Día del Niño 2026
-- **Nivel 1: Aventura Mario** ($80.000): Perro infantil, mini dona, yogurt, fresones, detalle Mario Bros juguete, tarjeta — Edición Día del Niño 2026
 
 ### Categoría Especial ($120.000 – $230.000 COP)
 - **Royal Brunch** ($150.000): Croissant, parfait, brownie, crepes con fruta
@@ -34,8 +29,6 @@ Ofrecemos 36 opciones de desayuno organizadas en categorías:
 - **Brunch Mes Amies** ($195.000): Croissant, parfait, waffle, flores, brownie
 - **Brunch Chic** ($210.000): Croissant, parfait, waffle, flores, brownie, torta personal
 - **Brunch Aventure Matinale** ($150.000): Torre de waffles, bebida, mix de fruta, cupcake, gomitas — desayuno infantil temático
-- **Galaxy Girl: Nivel Estrella** ($140.000): Perro infantil, waffles, galleta Mario Bros, bolsito de moñas, globo burbuja — Edición Día del Niño 2026
-- **Power Up Bros: Desayuno Pro** ($140.000): Perro infantil, waffles, galleta Mario Bros, Mario coleccionable, globo burbuja — Edición Día del Niño 2026
 
 ### Categoría Premium (más de $230.000 COP)
 - **Brunch Amélie** ($220.000): Croissant, parfait, waffle, flores, brownie, torta, prensa francesa
@@ -49,6 +42,10 @@ Ofrecemos 36 opciones de desayuno organizadas en categorías:
 - **Brunch Je t'aime** ($280.000): Bagel artesanal, parfait, waffle, rosas, torta vintage, prensa francesa, vino
 - **Brunch Expreso de Amor** ($350.000): Charcutería premium, parfait, waffle, rosas, torta, vino, flores
 - **Brunch le Petit Trésor** ($290.000): Desayuno premium con decoración alusiva según la ocasión
+
+## Edición especial Día del Niño 2026 (finalizada)
+
+El 25 de abril de 2026 celebramos el Día del Niño con cuatro desayunos temáticos: Princesa Peach: Dulce Galaxy, Galaxy Girl: Nivel Estrella, Nivel 1: Aventura Mario y Power Up Bros: Desayuno Pro.
 
 ## Edición especial Día de la Madre 2026 · Un Jardín Para Ella (finalizada)
 
@@ -101,12 +98,9 @@ Nequi, transferencia bancaria Bancolombia. El pago se confirma antes de preparar
 ## Páginas de producto
 
 - [Mini Brunch](https://www.desayunosmananitas.com/productos/mini-brunch/)
-- [Brunch El Rey del Café](https://www.desayunosmananitas.com/productos/brunch-el-rey-del-cafe/)
-- [Brunch Express](https://www.desayunosmananitas.com/productos/brunch-express/)
 - [Brunch Capítulo de Película](https://www.desayunosmananitas.com/productos/brunch-capitulo-de-pelicula/)
 - [Petit Brunch](https://www.desayunosmananitas.com/productos/petit-brunch/)
 - [Brunch Capítulo de Amor](https://www.desayunosmananitas.com/productos/brunch-capitulo-de-amor/)
-- [Brunch Brisa de Ternura](https://www.desayunosmananitas.com/productos/brunch-brisa-de-ternura/)
 - [Royal Brunch](https://www.desayunosmananitas.com/productos/royal-brunch/)
 - [Brunch Coquette Clásico](https://www.desayunosmananitas.com/productos/brunch-coquette-clasico/)
 - [Brunch Le Petit Waffle](https://www.desayunosmananitas.com/productos/brunch-le-petit-waffle/)

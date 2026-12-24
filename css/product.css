@@ -440,9 +440,8 @@
   font-weight: 700;
   font-size: 0.85rem;
   color: var(--pink-ink);
-  opacity: 0.75;
   transition: opacity 0.2s;
-  padding: 4px 0;
+  padding: 12px 0;
 }
 
 .btn-back-catalog:hover {
@@ -1209,3 +1208,31 @@
   .hero-arrow { width: 42px; height: 42px; font-size: 1.4rem; }
   .strip-thumb { width: 58px; height: 58px; }
 }
+
+/* ===== FOTO PRINCIPAL AMPLIABLE CON TECLADO ===== */
+.gallery-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+.gallery-open:focus-visible {
+  outline: 3px solid var(--pink-ink);
+  outline-offset: -3px;
+}
+
+/* ===== PRODUCTO DESPUBLICADO ===== */
+.product-retired {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 20px 64px;
+  text-align: center;
+  background: var(--pink-pale);
+}
+.product-retired .product-related-grid { width: 100%; text-align: left; }

@@ -27,7 +27,7 @@ const PRODUCTS = [
 
   {
     id: 'brunch-el-rey-del-cafe',
-    active: true,
+    active: false,
     name: 'Brunch El rey del café',
     price: 80000,
     emoji: '☕',
@@ -48,7 +48,7 @@ const PRODUCTS = [
 
   {
     id: 'brunch-express',
-    active: true,
+    active: false,
     name: 'Brunch Express',
     price: 90000,
     emoji: '🥐',
@@ -133,7 +133,7 @@ const PRODUCTS = [
 
   {
     id: 'brunch-brisa-de-ternura',
-    active: true,
+    active: false,
     name: 'Brunch Brisa de Ternura',
     price: 110000,
     emoji: '🌸',
