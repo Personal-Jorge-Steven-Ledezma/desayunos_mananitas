@@ -1,7 +1,6 @@
 // Generado automáticamente por generate.js — no editar
 var PHOTOS_MAP = {
   "mini-brunch": "productos/mini-brunch/img/thumb/WhatsApp%20Image%202026-04-12%20at%202.42.44%20PM%20(1).webp",
-  "brunch-capitulo-de-pelicula": "productos/brunch-capitulo-de-pelicula/img/thumb/WhatsApp%20Image%202026-04-12%20at%2012.19.59%20PM.webp",
   "petit-brunch": "productos/petit-brunch/img/thumb/WhatsApp%20Image%202026-04-12%20at%203.04.39%20PM.webp",
   "brunch-capitulo-de-amor": "productos/brunch-capitulo-de-amor/img/thumb/WhatsApp%20Image%202026-04-12%20at%2012.15.01%20PM.webp",
   "royal-brunch": "productos/royal-brunch/img/thumb/WhatsApp%20Image%202026-04-12%20at%203.11.55%20PM%20(1).webp",

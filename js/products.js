@@ -69,7 +69,7 @@ const PRODUCTS = [
 
   {
     id: 'brunch-capitulo-de-pelicula',
-    active: true,
+    active: false,
     name: 'Brunch Capítulo de Película',
     price: 95000,
     emoji: '🎬',

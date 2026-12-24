@@ -13,11 +13,10 @@ Somos un servicio de desayunos sorpresa a domicilio en Cali (Colombia). Ofrecemo
 
 ## Catálogo de productos
 
-Ofrecemos 22 opciones de desayuno organizadas en categorías:
+Ofrecemos 21 opciones de desayuno organizadas en categorías:
 
 ### Categoría Clásico / Económico (hasta $120.000 COP)
 - **Mini Brunch** ($75.000): Sándwich de croissant, bebida natural, parfait con yogurt, cupcake
-- **Brunch Capítulo de Película** ($95.000): Croissant, parfait, bebida, brownie, palomitas
 - **Petit Brunch** ($100.000): Sándwich de croissant, parfait, brownie, cupcake decorado
 - **Brunch Capítulo de Amor** ($100.000): Croissant, parfait, bebida, brownie, cupcake
 
@@ -98,7 +97,6 @@ Nequi, transferencia bancaria Bancolombia. El pago se confirma antes de preparar
 ## Páginas de producto
 
 - [Mini Brunch](https://www.desayunosmananitas.com/productos/mini-brunch/)
-- [Brunch Capítulo de Película](https://www.desayunosmananitas.com/productos/brunch-capitulo-de-pelicula/)
 - [Petit Brunch](https://www.desayunosmananitas.com/productos/petit-brunch/)
 - [Brunch Capítulo de Amor](https://www.desayunosmananitas.com/productos/brunch-capitulo-de-amor/)
 - [Royal Brunch](https://www.desayunosmananitas.com/productos/royal-brunch/)
