@@ -3,13 +3,15 @@
  * Uso: npm run miniaturas   (requiere `npm install` una vez)
  *
  * Por cada foto en productos/[id]/img/ crea productos/[id]/img/thumb/[nombre].webp
- * (600 px de ancho). generate.js las usa en el catálogo, las miniaturas de la
- * galería y los productos relacionados; si una miniatura no existe, usa la foto original.
+ * (600 px de ancho) para el catálogo y los productos relacionados, e img/mini/[nombre].webp
+ * (200 px) para las miniaturas de la galería; si una miniatura no existe, usa la foto original.
+ * Además crea img/portada/[nombre].webp (1000 px) de la foto principal, para que la página abra rápido.
  */
 
 const fs    = require('fs');
 const path  = require('path');
 const sharp = require('sharp');
+const TEXTOS = require('./js/textos.js');
 
 const OUTPUT_DIR = path.join(__dirname, 'productos');
 const IMG_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp'];
@@ -31,6 +33,12 @@ async function main() {
     for (const f of photos) {
       const src  = path.join(imgDir, f);
       const dest = path.join(thumbDir, path.parse(f).name + '.webp');
+      const mini = path.join(imgDir, 'mini', path.parse(f).name + '.webp');
+      if (!fs.existsSync(mini) || fs.statSync(mini).mtimeMs < fs.statSync(src).mtimeMs) {
+        fs.mkdirSync(path.dirname(mini), { recursive: true });
+        await sharp(src).rotate().resize({ width: 200, height: 200, fit: 'cover' }).webp({ quality: 70 }).toFile(mini);
+        created++;
+      }
       if (fs.existsSync(dest) && fs.statSync(dest).mtimeMs >= fs.statSync(src).mtimeMs) {
         skipped++;
         continue;
@@ -39,10 +47,26 @@ async function main() {
       created++;
     }
 
+    // Foto principal: la misma regla de generate.js (la elegida en textos.js o la primera)
+    const cover = (TEXTOS[id] && TEXTOS[id].foto) || [...photos].sort()[0];
+    const coverDir = path.join(imgDir, 'portada');
+    if (cover) {
+      const src = path.join(imgDir, cover), name = path.parse(cover).name + '.webp', dest = path.join(coverDir, name);
+      if (!fs.existsSync(dest) || fs.statSync(dest).mtimeMs < fs.statSync(src).mtimeMs) {
+        fs.mkdirSync(coverDir, { recursive: true });
+        await sharp(src).rotate().resize({ width: 1000, withoutEnlargement: true }).webp({ quality: 74 }).toFile(dest);
+        created++;
+      }
+      for (const t of fs.readdirSync(coverDir)) {
+        if (t !== name) { fs.unlinkSync(path.join(coverDir, t)); removed++; }
+      }
+    }
+
     // Borra miniaturas de fotos que ya no existen
-    if (fs.existsSync(thumbDir)) {
-      for (const t of fs.readdirSync(thumbDir)) {
-        if (!expected.has(t)) { fs.unlinkSync(path.join(thumbDir, t)); removed++; }
+    for (const d of [thumbDir, path.join(imgDir, 'mini')]) {
+      if (!fs.existsSync(d)) continue;
+      for (const t of fs.readdirSync(d)) {
+        if (!expected.has(t)) { fs.unlinkSync(path.join(d, t)); removed++; }
       }
     }
   }
