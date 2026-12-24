@@ -1,4 +1,5 @@
-// ===== TESTIMONIALS SLIDER =====
+// ===== TESTIMONIOS =====
+// Avanzan solo cuando la persona quiere: flechas, puntos o deslizando (WCAG 2.2.2)
 (function() {
   const track = document.getElementById('testimonialTrack');
   const dotsContainer = document.getElementById('testimonialDots');
@@ -10,7 +11,6 @@
   const cards = track.querySelectorAll('.testimonial-card');
   const total = cards.length;
   let current = 0;
-  let autoplayInterval;
 
   // Create dots
   for (let i = 0; i < total; i++) {
@@ -28,16 +28,17 @@
     track.style.transform = 'translateX(calc(-' + current + ' * (100% + 24px)))';
     dotsContainer.querySelectorAll('.testimonial-dot').forEach((d, i) => {
       d.classList.toggle('active', i === current);
+      if (i === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
     });
+    // Los que quedan fuera de la vista no se leen ni reciben foco
+    cards.forEach((c, i) => { c.inert = i !== current; });
   }
 
   prevBtn.addEventListener('click', () => {
     goTo(current - 1);
-    resetAutoplay();
   });
   nextBtn.addEventListener('click', () => {
     goTo(current + 1);
-    resetAutoplay();
   });
 
   // Touch/swipe support
@@ -54,18 +55,9 @@
     const diff = startX - e.changedTouches[0].clientX;
     if (Math.abs(diff) > 50) {
       diff > 0 ? goTo(current + 1) : goTo(current - 1);
-      resetAutoplay();
-    }
+      }
     isDragging = false;
   }, { passive: true });
 
-  // Autoplay
-  function startAutoplay() {
-    autoplayInterval = setInterval(() => goTo(current + 1), 5000);
-  }
-  function resetAutoplay() {
-    clearInterval(autoplayInterval);
-    startAutoplay();
-  }
-  startAutoplay();
+  goTo(0);
 })();

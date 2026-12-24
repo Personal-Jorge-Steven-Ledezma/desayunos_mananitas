@@ -146,7 +146,7 @@
 </script>
 
 <!-- Preload LCP image -->
-<link rel="preload" href="img/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.jpeg" as="image" imagesrcset="img/thumb/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.webp 600w, img/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.jpeg 1200w" imagesizes="(min-width: 900px) 520px, 100vw" fetchpriority="high">
+<link rel="preload" href="img/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.jpeg" as="image" imagesrcset="img/thumb/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.webp 600w, img/portada/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.webp 1000w" imagesizes="(min-width: 900px) 520px, 100vw" fetchpriority="high">
 
 <!-- Favicon -->
 <link rel="icon" href="../../img/favicon.ico" sizes="48x48">
@@ -167,8 +167,10 @@
 <link rel="stylesheet" href="../../css/sections.css">
 <link rel="stylesheet" href="../../css/responsive.css">
 <link rel="stylesheet" href="../../css/product.css">
+<noscript><style>.pedido { display: none; }</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
@@ -176,20 +178,20 @@
     <a href="../../" aria-label="Inicio - Desayunos Mañanitas">
       <img src="../../img/logo-nav.webp" alt="Desayunos Mañanitas" class="nav-logo" width="127" height="65" loading="eager">
     </a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
     <ul class="nav-links" id="navLinks">
       <li><a href="../../#catalogo">Catálogo</a></li>
       <li><a href="../../#envios">Envíos</a></li>
       <li><a href="../../#nosotros">Nosotros</a></li>
       <li><a href="../../#faq">Preguntas</a></li>
-      <li><a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20hacer%20un%20pedido" class="nav-cta" target="_blank" rel="noopener">Pedir Ahora</a></li>
+      <li><a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20pedir%20el%20Brunch%20Aventure%20Matinale.%0A%0ADesayuno%3A%20%24150.000%0AMunicipio%3A%20%0ABarrio%3A%20%0AFecha%20deseada%3A%20%0AHora%20o%20franja%20(5%3A30%E2%80%9311%3A00%20a.m.%20o%202%3A00%E2%80%934%3A30%20p.m.)%3A%20%0AMensaje%20para%20la%20tarjeta%3A%20%0A%0A%C2%BFMe%20confirman%20disponibilidad%20y%20valor%20final%3F" class="nav-cta" data-pedido target="_blank" rel="noopener">Pedir por WhatsApp</a></li>
     </ul>
-    <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </nav>
 
-<main>
+<main id="contenido" tabindex="-1">
 
 <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Fotos de Brunch Aventure Matinale">
   <div class="lightbox-overlay" id="lightboxOverlay"></div>
@@ -216,33 +218,33 @@
     <div class="pdp-gallery">
       <div class="gallery-main" id="galleryMain">
         <button type="button" class="gallery-open" id="galleryOpen" aria-label="Ampliar foto de Brunch Aventure Matinale">
-          <img src="img/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.jpeg" srcset="img/thumb/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.webp 600w, img/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.jpeg 1200w" sizes="(min-width: 900px) 520px, 100vw" alt="Brunch Aventure Matinale, desayuno sorpresa a domicilio en Cali" class="gallery-main-img" id="galleryMainImg" loading="eager" fetchpriority="high" decoding="async">
+          <img src="img/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.jpeg" srcset="img/thumb/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.webp 600w, img/portada/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.webp 1000w" sizes="(min-width: 900px) 520px, 100vw" alt="Brunch Aventure Matinale, desayuno sorpresa a domicilio en Cali" class="gallery-main-img" id="galleryMainImg" loading="eager" fetchpriority="high" decoding="async">
         </button>
         <button class="gallery-arrow gallery-prev" id="galleryPrev" aria-label="Foto anterior">‹</button>
         <button class="gallery-arrow gallery-next" id="galleryNext" aria-label="Foto siguiente">›</button>
         <div class="gallery-counter"><span id="galleryIdx">1</span> / 7</div>
       </div>
       <div class="gallery-thumbs">
-        <button class="gallery-thumb active" data-idx="0" aria-label="Ver foto 1">
-          <img src="img/thumb/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <button class="gallery-thumb active" data-idx="0" aria-label="Ver foto 1" aria-current="true">
+          <img src="img/mini/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.webp" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>
         <button class="gallery-thumb" data-idx="1" aria-label="Ver foto 2">
-          <img src="img/thumb/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(1).webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+          <img src="img/mini/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(1).webp" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>
         <button class="gallery-thumb" data-idx="2" aria-label="Ver foto 3">
-          <img src="img/thumb/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(2).webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+          <img src="img/mini/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(2).webp" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>
         <button class="gallery-thumb" data-idx="3" aria-label="Ver foto 4">
-          <img src="img/thumb/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(3).webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+          <img src="img/mini/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(3).webp" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>
         <button class="gallery-thumb" data-idx="4" aria-label="Ver foto 5">
-          <img src="img/thumb/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(4).webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+          <img src="img/mini/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(4).webp" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>
         <button class="gallery-thumb" data-idx="5" aria-label="Ver foto 6">
-          <img src="img/thumb/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(5).webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+          <img src="img/mini/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(5).webp" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>
         <button class="gallery-thumb" data-idx="6" aria-label="Ver foto 7">
-          <img src="img/thumb/WhatsApp%20Image%202026-04-12%20at%204.44.44%20PM.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+          <img src="img/mini/WhatsApp%20Image%202026-04-12%20at%204.44.44%20PM.webp" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>
       </div>
     </div>
@@ -255,17 +257,58 @@
       <p class="pdp-intro">El cumpleaños empieza desde que abre los ojos: tú eliges el personaje y nosotros armamos el escenario. Trae torre de waffles, fruta, cupcake, gomitas y bebida natural o Milo.</p>
       <ul class="pdp-extras"><li>Personaje a elección</li><li>Globo burbuja</li></ul>
       
-      <a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20pedir%20el%20Brunch%20Aventure%20Matinale%20(%24150.000%20%2B%20domicilio).%0A%0AFecha%20de%20entrega%3A%20%0AFranja%20(5%3A30%E2%80%9311%3A00%20a.m.%20o%202%3A00%E2%80%934%3A30%20p.m.)%3A%20%0ABarrio%20o%20municipio%3A%20%0AMensaje%20para%20la%20tarjeta%3A%20" class="btn-wa-product" target="_blank" rel="noopener">
+      <form class="pedido" id="pedido" data-name="Brunch Aventure Matinale" data-price="150000" autocomplete="off">
+        <div class="campo">
+          <label for="pedidoZona">¿Dónde entregamos tu sorpresa?</label>
+          <select id="pedidoZona" class="sort-select"><option value="">Elige el municipio</option><option value="cali">Cali (+$12.000)</option><option value="ciudad-del-campo">Ciudad del Campo (+$20.000)</option><option value="jamundi">Jamundí (+$30.000)</option><option value="yumbo">Yumbo (+$35.000)</option><option value="candelaria">Candelaria (+$40.000)</option><option value="otro">Otro lugar</option></select>
+        </div>
+        <div aria-live="polite">
+          <div id="pedidoCuenta" hidden>
+            <dl class="pedido-cuenta">
+              <div><dt>Domicilio estimado</dt><dd id="pedidoDomicilio"></dd></div>
+              <div class="pedido-total"><dt>Total estimado</dt><dd id="pedidoTotal"></dd></div>
+            </dl>
+            <p class="campo-nota">El domicilio puede variar según la dirección exacta.</p>
+          </div>
+          <p class="campo-nota" id="pedidoOtraZona" hidden>Escríbenos tu barrio y te confirmamos si llegamos y cuánto cuesta.</p>
+        </div>
+        <details class="pedido-mas">
+          <summary>Personalizar mi sorpresa <span>(opcional)</span></summary>
+          <div class="pedido-campos">
+            <div class="campo">
+              <label for="pedidoFecha">Fecha deseada</label>
+              <input type="date" id="pedidoFecha" aria-describedby="pedidoFechaError">
+            </div>
+            <div class="campo">
+              <label for="pedidoHora">Hora deseada</label>
+              <select id="pedidoHora" class="sort-select"><option value="">Sin definir</option><optgroup label="En la mañana"><option value="en la mañana, entre 5:30 y 11:00 a.m." data-ini="05:30" data-fin="11:00">Cualquier hora, 5:30 a.m. a 11:00 a.m.</option><option value="5:30 a.m." data-ini="05:30" data-fin="05:30">5:30 a.m.</option><option value="6:00 a.m." data-ini="06:00" data-fin="06:00">6:00 a.m.</option><option value="6:30 a.m." data-ini="06:30" data-fin="06:30">6:30 a.m.</option><option value="7:00 a.m." data-ini="07:00" data-fin="07:00">7:00 a.m.</option><option value="7:30 a.m." data-ini="07:30" data-fin="07:30">7:30 a.m.</option><option value="8:00 a.m." data-ini="08:00" data-fin="08:00">8:00 a.m.</option><option value="8:30 a.m." data-ini="08:30" data-fin="08:30">8:30 a.m.</option><option value="9:00 a.m." data-ini="09:00" data-fin="09:00">9:00 a.m.</option><option value="9:30 a.m." data-ini="09:30" data-fin="09:30">9:30 a.m.</option><option value="10:00 a.m." data-ini="10:00" data-fin="10:00">10:00 a.m.</option><option value="10:30 a.m." data-ini="10:30" data-fin="10:30">10:30 a.m.</option><option value="11:00 a.m." data-ini="11:00" data-fin="11:00">11:00 a.m.</option></optgroup><optgroup label="En la tarde"><option value="en la tarde, entre 2:00 y 4:30 p.m." data-ini="14:00" data-fin="16:30">Cualquier hora, 2:00 p.m. a 4:30 p.m.</option><option value="2:00 p.m." data-ini="14:00" data-fin="14:00">2:00 p.m.</option><option value="2:30 p.m." data-ini="14:30" data-fin="14:30">2:30 p.m.</option><option value="3:00 p.m." data-ini="15:00" data-fin="15:00">3:00 p.m.</option><option value="3:30 p.m." data-ini="15:30" data-fin="15:30">3:30 p.m.</option><option value="4:00 p.m." data-ini="16:00" data-fin="16:00">4:00 p.m.</option><option value="4:30 p.m." data-ini="16:30" data-fin="16:30">4:30 p.m.</option></optgroup></select>
+            </div>
+            <p class="campo-error" id="pedidoFechaError" role="alert" hidden></p>
+            <div class="campo campo-ancho">
+              <label for="pedidoOcasion">Ocasión</label>
+              <select id="pedidoOcasion" class="sort-select"><option value="">Sin definir</option><option value="cumpleanos">Cumpleaños</option><option value="aniversario">Aniversario</option><option value="amor">Amor y Amistad o San Valentín</option><option value="madre">Día de la Madre</option><option value="grado">Grado</option><option value="ninos">Niños</option><option value="detalle">Un detalle porque sí</option></select>
+            </div>
+            <div class="campo campo-ancho">
+              <label for="pedidoMensaje">Mensaje para la tarjeta</label>
+              <textarea id="pedidoMensaje" rows="2" maxlength="300" placeholder="¡Feliz cumpleaños! Te queremos mucho."></textarea>
+            </div>
+            <p class="campo-nota campo-ancho">Te confirmamos la fecha y la hora por WhatsApp. Lo que escribas aquí no se guarda.</p>
+          </div>
+        </details>
+        <p class="pedido-aviso" id="pedidoAviso" role="status" hidden></p>
+      </form>
+      <a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20pedir%20el%20Brunch%20Aventure%20Matinale.%0A%0ADesayuno%3A%20%24150.000%0AMunicipio%3A%20%0ABarrio%3A%20%0AFecha%20deseada%3A%20%0AHora%20o%20franja%20(5%3A30%E2%80%9311%3A00%20a.m.%20o%202%3A00%E2%80%934%3A30%20p.m.)%3A%20%0AMensaje%20para%20la%20tarjeta%3A%20%0A%0A%C2%BFMe%20confirman%20disponibilidad%20y%20valor%20final%3F" class="btn-wa-product" data-pedido target="_blank" rel="noopener">
         <svg class="wa-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.4 1.4h.1A11.8 11.8 0 0 0 20.5 3.5z"/></svg>
         Pedir por WhatsApp
       </a>
-      <p class="pdp-reassure">El mensaje ya va escrito: solo completas fecha, barrio y dedicatoria.</p>
+      <p class="pdp-reassure">El mensaje ya va escrito: completas en el chat lo que falte (barrio, fecha, hora o dedicatoria).</p>
       
           <dl class="product-delivery">
             <div><dt>Entregas</dt><dd>5:30–11:00 a.m. y 2:00–4:30 p.m.</dd></div>
-            <div><dt>Domicilio</dt><dd>Cali $12.000 · Ciudad del Campo $20.000 · Jamundí $30.000 · Yumbo $35.000 · Candelaria $40.000</dd></div>
+            <div><dt>Domicilio</dt><dd>Cali $12.000 · Ciudad del Campo $20.000 · Jamundí $30.000 · Yumbo $35.000 · Candelaria $40.000. Puede variar según la dirección exacta.</dd></div>
             <div><dt>Anticipación</dt><dd>Pide con 24 horas; en temporada alta, con 2 o 3 días.</dd></div>
             <div><dt>Pago</dt><dd>Nequi o transferencia Bancolombia, antes de preparar el pedido.</dd></div>
+            <div><dt>Cambios</dt><dd><a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20saber%20las%20condiciones%20para%20cambiar%20la%20fecha%20o%20cancelar%20un%20pedido" target="_blank" rel="noopener">Pregunta las condiciones</a> antes de pagar.</dd></div>
           </dl>
       <div class="product-share-row">
         <span class="product-share-label">Compartir</span>
@@ -279,8 +322,8 @@
     <section class="pdp-card" aria-labelledby="incluye">
       <h2 id="incluye">Qué incluye</h2>
       <ul class="pdp-includes">
-          <li>torre de waffles con jamon, queso y sirope</li>
-          <li>Bebida natural o milo</li>
+          <li>Torre de waffles con jamón, queso y sirope</li>
+          <li>Bebida natural o Milo</li>
           <li>Mix de fruta</li>
           <li>Cupcake</li>
           <li>Gomitas</li>
@@ -289,7 +332,7 @@
     </section>
     <section class="pdp-card" aria-labelledby="decoracion">
       <h2 id="decoracion">Decoración y detalles</h2>
-      <p>Bandeja de madera con mantel de satín escenario infantil ( tu escoges el personaje favorito), 2 globos en helio globo burbuja y cubiertos.</p>
+      <p>Bandeja de madera con mantel de satín, escenario infantil (tú escoges el personaje favorito), 2 globos en helio, globo burbuja y cubiertos</p>
       <p class="pdp-note">La decoración es alusiva según la ocasión</p>
       <h3>Ideal para</h3>
       <ul class="pdp-ideal"><li>Cumpleaños infantiles</li><li>Día del Niño</li></ul>
@@ -366,7 +409,7 @@
       <a href="../../#faq">Preguntas</a>
     </div>
     <div class="footer-social">
-      <a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20desayunos" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+      <a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20desayunos" target="_blank" rel="noopener" aria-label="Consulta general por WhatsApp">💬</a>
       <a href="https://www.instagram.com/desayunosmananitasoficial" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
     </div>
     <div class="footer-copy">© 2026 Desayunos Mañanitas · Cali, Valle del Cauca · Tel: (304) 523-6602</div>
@@ -374,19 +417,22 @@
 </footer>
 
 <!-- STICKY CTA MÓVIL -->
-<div class="sticky-cta-bar">
+<aside class="sticky-cta-bar" aria-label="Pedir este desayuno">
   <div class="sticky-price-wrap">
     <span class="sticky-price">$150.000</span>
-    <span class="sticky-price-note">+ domicilio</span>
+    <span class="sticky-price-note" data-nota-precio>+ domicilio</span>
   </div>
-  <a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20pedir%20el%20Brunch%20Aventure%20Matinale%20(%24150.000%20%2B%20domicilio).%0A%0AFecha%20de%20entrega%3A%20%0AFranja%20(5%3A30%E2%80%9311%3A00%20a.m.%20o%202%3A00%E2%80%934%3A30%20p.m.)%3A%20%0ABarrio%20o%20municipio%3A%20%0AMensaje%20para%20la%20tarjeta%3A%20" class="sticky-wa-btn" target="_blank" rel="noopener">
-    <svg class="wa-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.4 1.4h.1A11.8 11.8 0 0 0 20.5 3.5z"/></svg> Pedir por WhatsApp
+  <a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20pedir%20el%20Brunch%20Aventure%20Matinale.%0A%0ADesayuno%3A%20%24150.000%0AMunicipio%3A%20%0ABarrio%3A%20%0AFecha%20deseada%3A%20%0AHora%20o%20franja%20(5%3A30%E2%80%9311%3A00%20a.m.%20o%202%3A00%E2%80%934%3A30%20p.m.)%3A%20%0AMensaje%20para%20la%20tarjeta%3A%20%0A%0A%C2%BFMe%20confirman%20disponibilidad%20y%20valor%20final%3F" class="sticky-wa-btn" data-pedido target="_blank" rel="noopener">
+    <svg class="wa-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.4 1.4h.1A11.8 11.8 0 0 0 20.5 3.5z"/></svg> Pedir <span class="sticky-largo">por WhatsApp</span>
   </a>
-</div>
+</aside>
 
 <!-- WhatsApp flotante -->
-<a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20desayunos" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="wa-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.4 1.4h.1A11.8 11.8 0 0 0 20.5 3.5z"/></svg></a>
+<aside aria-label="WhatsApp"><a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20pedir%20el%20Brunch%20Aventure%20Matinale.%0A%0ADesayuno%3A%20%24150.000%0AMunicipio%3A%20%0ABarrio%3A%20%0AFecha%20deseada%3A%20%0AHora%20o%20franja%20(5%3A30%E2%80%9311%3A00%20a.m.%20o%202%3A00%E2%80%934%3A30%20p.m.)%3A%20%0AMensaje%20para%20la%20tarjeta%3A%20%0A%0A%C2%BFMe%20confirman%20disponibilidad%20y%20valor%20final%3F" class="whatsapp-float" data-pedido target="_blank" rel="noopener" aria-label="Pedir Brunch Aventure Matinale por WhatsApp"><svg class="wa-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.4 1.4h.1A11.8 11.8 0 0 0 20.5 3.5z"/></svg></a></aside>
 
-<script src="../../js/product-page.js"></script>
+<script src="../../js/menu.js" defer></script>
+<script src="../../js/card.js" defer></script>
+<script src="../../js/pedido.js" defer></script>
+<script src="../../js/product-page.js" defer></script>
 </body>
 </html>

@@ -3,9 +3,8 @@
   position: relative;
   margin-top: 82px; /* alto del menú fijo */
   overflow: hidden;
-  padding: 24px;
+  padding: 16px 24px;
   text-align: center;
-  transition: all 0.5s;
 }
 .seasonal-banner::before {
   content: '';
@@ -107,25 +106,26 @@
 .seasonal-dots {
   display: flex;
   justify-content: center;
-  gap: 6px;
-  margin-top: 10px;
+  margin-top: 4px;
   position: relative;
   z-index: 2;
 }
 .seasonal-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.35);
+  width: 28px; height: 24px; /* área de toque; el punto visible es ::before */
   border: none;
+  background: none;
   cursor: pointer;
-  padding: 0;
-  transition: all 0.3s;
 }
-.seasonal-dot.active {
-  background: rgba(255,255,255,0.95);
-  width: 20px;
+.seasonal-dot::before {
+  content: '';
+  display: block;
+  width: 8px; height: 8px;
+  margin: 0 auto;
   border-radius: 4px;
+  background: rgba(255,255,255,0.55);
 }
+.seasonal-dot.active::before { width: 20px; background: white; }
+.seasonal-banner :focus-visible { outline-color: white; }
 .seasonal-close {
   position: absolute;
   top: 4px;
@@ -157,7 +157,9 @@
   background: linear-gradient(170deg, var(--pink-cream) 0%, var(--pink-pale) 40%, var(--pink-light) 100%);
 }
 .seasonal-banner.is-on ~ .hero {
-  padding-top: 80px;
+  padding-top: 40px;
+  padding-bottom: 48px;
+  min-height: 0;
 }
 .hero::before {
   content: '';
@@ -207,12 +209,18 @@
   text-wrap: balance;
   animation: floatUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s both;
 }
+.hero-facts {
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+  animation: floatUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.25s both;
+}
+.hero-facts strong { color: var(--text-dark); }
 .hero-promise {
   list-style: none;
   display: grid;
   gap: 8px;
-  margin-bottom: 32px;
-  animation: floatUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.3s both;
+  margin-top: 24px;
+  animation: floatUp 0.8s cubic-bezier(0.16,1,0.3,1) 0.45s both;
 }
 .hero-promise li {
   position: relative;
@@ -388,8 +396,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 24px;
-  /* CLS: reserva espacio antes de que JS rellene las tarjetas */
-  min-height: 900px;
 }
 
 /* ===== OCCASIONS ===== */
@@ -401,7 +407,7 @@
   max-width: 1000px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 24px;
 }
 .occasion-card {
@@ -447,12 +453,24 @@
   line-height: 1.6;
   margin-bottom: 16px;
 }
-.occasion-cta {
-  margin-top: auto;
-  font-size: 0.88rem;
+.occasion-cta, .occasion-ask {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--pink-ink);
+  text-underline-offset: 4px;
 }
+.occasion-cta {
+  margin-top: auto;
+  padding: 0 22px;
+  border: 2px solid var(--pink-soft);
+  border-radius: 50px;
+  text-decoration: none;
+}
+.occasion-cta:hover { background: var(--pink-pale); }
+.occasion-ask { font-weight: 600; font-size: 0.85rem; }
 
 /* ===== DELIVERY ===== */
 .delivery {
@@ -708,10 +726,13 @@
 .faq-answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1), padding 0.4s;
+  visibility: hidden; /* cerrada: sus enlaces no reciben foco */
+  transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1), padding 0.4s, visibility 0.4s;
   padding: 0 24px;
 }
+.faq-answer a, .delivery-note a { color: var(--pink-ink); font-weight: 700; }
 .faq-item.open .faq-answer {
+  visibility: visible;
   max-height: 480px;
   padding: 0 24px 20px;
 }
@@ -869,8 +890,9 @@ footer {
   flex-wrap: wrap;
 }
 .footer-links a {
-  color: rgba(255,255,255,0.6);
+  color: rgba(255,255,255,0.8);
   text-decoration: none;
+  padding: 6px 0;
   font-size: 0.88rem;
   transition: color 0.3s;
 }

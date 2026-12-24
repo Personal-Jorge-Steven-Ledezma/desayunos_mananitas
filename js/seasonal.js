@@ -128,15 +128,26 @@
 
   if (!activeSeasons.length) return;
 
+  // Cerradas en esta visita (con respaldo si el navegador bloquea sessionStorage)
+  const closed = {};
+  const key = s => 'seasonal_closed_' + s.id + '_' + currentYear;
+  function wasClosed(s) {
+    try { return closed[key(s)] || sessionStorage.getItem(key(s)); } catch (e) { return closed[key(s)]; }
+  }
+  function markClosed(s) {
+    closed[key(s)] = '1';
+    try { sessionStorage.setItem(key(s), '1'); } catch (e) { /* bloqueado */ }
+  }
+
   // Si todas fueron cerradas en esta sesión, no mostrar
   const allClosed = activeSeasons.every(s =>
-    sessionStorage.getItem('seasonal_closed_' + s.id + '_' + currentYear)
+    wasClosed(s)
   );
   if (allClosed) return;
 
   // Filtrar las que el usuario cerró
   const visible = activeSeasons.filter(s =>
-    !sessionStorage.getItem('seasonal_closed_' + s.id + '_' + currentYear)
+    !wasClosed(s)
   );
   if (!visible.length) return;
 
@@ -150,7 +161,6 @@
   const elDots    = document.getElementById('seasonalDots');
 
   let current = 0;
-  let autoTimer;
 
   // Crear dots
   function buildDots() {
@@ -159,16 +169,18 @@
     visible.forEach((_, i) => {
       const d = document.createElement('button');
       d.className = 'seasonal-dot' + (i === 0 ? ' active' : '');
-      d.setAttribute('aria-label', 'Ir a ' + visible[i].name);
-      d.addEventListener('click', () => { goTo(i); resetAuto(); });
+      d.setAttribute('aria-label', 'Ver promoción de ' + visible[i].name);
+      if (i === 0) d.setAttribute('aria-current', 'true');
+      d.addEventListener('click', () => { goTo(i); });
       elDots.appendChild(d);
     });
   }
 
   function updateDots(idx) {
-    elDots.querySelectorAll('.seasonal-dot').forEach((d, i) =>
-      d.classList.toggle('active', i === idx)
-    );
+    elDots.querySelectorAll('.seasonal-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === idx);
+      if (i === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
   }
 
   let countdownInterval;
@@ -228,41 +240,26 @@
     updateDots(current);
   }
 
-  function resetAuto() {
-    clearInterval(autoTimer);
-    // Sin rotación automática para quien pidió menos movimiento; los puntos siguen sirviendo
-    if (visible.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      autoTimer = setInterval(() => goTo(current + 1), 6000);
-    }
-  }
-
   // Iniciar
   banner.style.transition = 'opacity 0.18s ease, background 0.4s ease';
   banner.style.display    = 'block';
   banner.classList.add('is-on');
   buildDots();
   renderSeason(visible[0], true);
-  resetAuto();
-
-  // Pausa mientras se lee o se navega con teclado
-  ['mouseenter', 'focusin'].forEach(e => banner.addEventListener(e, () => clearInterval(autoTimer)));
-  ['mouseleave', 'focusout'].forEach(e => banner.addEventListener(e, resetAuto));
 
   // Cerrar
   document.getElementById('seasonalClose').addEventListener('click', () => {
     // Marcar la temporada actual como cerrada
-    sessionStorage.setItem('seasonal_closed_' + visible[current].id + '_' + currentYear, '1');
+    markClosed(visible[current]);
     // Si quedan otras, ir a la siguiente; si no, ocultar
     const remaining = visible.filter(s =>
-      !sessionStorage.getItem('seasonal_closed_' + s.id + '_' + currentYear)
+      !wasClosed(s)
     );
     if (remaining.length) {
       goTo(current + 1);
     } else {
       banner.style.display = 'none';
       banner.classList.remove('is-on'); // el hero recupera el espacio del menú
-      visible.length = 0; // al salir el cursor no se reinicia la rotación
-      clearInterval(autoTimer);
       clearInterval(countdownInterval);
     }
   });

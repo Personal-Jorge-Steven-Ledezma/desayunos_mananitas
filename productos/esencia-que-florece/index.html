@@ -145,7 +145,7 @@
 </script>
 
 <!-- Preload LCP image -->
-<link rel="preload" href="img/01.jpeg" as="image" imagesrcset="img/thumb/01.webp 600w, img/01.jpeg 1200w" imagesizes="(min-width: 900px) 520px, 100vw" fetchpriority="high">
+<link rel="preload" href="img/01.jpeg" as="image" imagesrcset="img/thumb/01.webp 600w, img/portada/01.webp 1000w" imagesizes="(min-width: 900px) 520px, 100vw" fetchpriority="high">
 
 <!-- Favicon -->
 <link rel="icon" href="../../img/favicon.ico" sizes="48x48">
@@ -166,8 +166,10 @@
 <link rel="stylesheet" href="../../css/sections.css">
 <link rel="stylesheet" href="../../css/responsive.css">
 <link rel="stylesheet" href="../../css/product.css">
+<noscript><style>.pedido { display: none; }</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
@@ -175,20 +177,20 @@
     <a href="../../" aria-label="Inicio - Desayunos Mañanitas">
       <img src="../../img/logo-nav.webp" alt="Desayunos Mañanitas" class="nav-logo" width="127" height="65" loading="eager">
     </a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
     <ul class="nav-links" id="navLinks">
       <li><a href="../../#catalogo">Catálogo</a></li>
       <li><a href="../../#envios">Envíos</a></li>
       <li><a href="../../#nosotros">Nosotros</a></li>
       <li><a href="../../#faq">Preguntas</a></li>
-      <li><a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20hacer%20un%20pedido" class="nav-cta" target="_blank" rel="noopener">Pedir Ahora</a></li>
+      <li><a href="https://wa.me/573045236602?text=Hola%2C%20vi%20el%20Esencia%20que%20Florece%20en%20la%20p%C3%A1gina.%20%C2%BFTodav%C3%ADa%20lo%20pueden%20preparar%20o%20me%20recomiendan%20algo%20parecido%3F" class="nav-cta" target="_blank" rel="noopener">Consultar por WhatsApp</a></li>
     </ul>
-    <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </nav>
 
-<main>
+<main id="contenido" tabindex="-1">
 
 <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Fotos de Esencia que Florece">
   <div class="lightbox-overlay" id="lightboxOverlay"></div>
@@ -215,24 +217,24 @@
     <div class="pdp-gallery">
       <div class="gallery-main" id="galleryMain">
         <button type="button" class="gallery-open" id="galleryOpen" aria-label="Ampliar foto de Esencia que Florece">
-          <img src="img/01.jpeg" srcset="img/thumb/01.webp 600w, img/01.jpeg 1200w" sizes="(min-width: 900px) 520px, 100vw" alt="Esencia que Florece, desayuno sorpresa a domicilio en Cali" class="gallery-main-img" id="galleryMainImg" loading="eager" fetchpriority="high" decoding="async">
+          <img src="img/01.jpeg" srcset="img/thumb/01.webp 600w, img/portada/01.webp 1000w" sizes="(min-width: 900px) 520px, 100vw" alt="Esencia que Florece, desayuno sorpresa a domicilio en Cali" class="gallery-main-img" id="galleryMainImg" loading="eager" fetchpriority="high" decoding="async">
         </button>
         <button class="gallery-arrow gallery-prev" id="galleryPrev" aria-label="Foto anterior">‹</button>
         <button class="gallery-arrow gallery-next" id="galleryNext" aria-label="Foto siguiente">›</button>
         <div class="gallery-counter"><span id="galleryIdx">1</span> / 4</div>
       </div>
       <div class="gallery-thumbs">
-        <button class="gallery-thumb active" data-idx="0" aria-label="Ver foto 1">
-          <img src="img/thumb/01.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <button class="gallery-thumb active" data-idx="0" aria-label="Ver foto 1" aria-current="true">
+          <img src="img/mini/01.webp" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>
         <button class="gallery-thumb" data-idx="1" aria-label="Ver foto 2">
-          <img src="img/thumb/02.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+          <img src="img/mini/02.webp" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>
         <button class="gallery-thumb" data-idx="2" aria-label="Ver foto 3">
-          <img src="img/thumb/03.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+          <img src="img/mini/03.webp" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>
         <button class="gallery-thumb" data-idx="3" aria-label="Ver foto 4">
-          <img src="img/thumb/04.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
+          <img src="img/mini/04.webp" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>
       </div>
     </div>
@@ -245,17 +247,19 @@
       
       
       <p class="product-season-note" data-until="2026-05-10" >Esta edición de temporada ya terminó. Escríbenos y te contamos si podemos prepararla o te recomendamos una opción parecida.</p>
+      
       <a href="https://wa.me/573045236602?text=Hola%2C%20vi%20el%20Esencia%20que%20Florece%20en%20la%20p%C3%A1gina.%20%C2%BFTodav%C3%ADa%20lo%20pueden%20preparar%20o%20me%20recomiendan%20algo%20parecido%3F" class="btn-wa-product" target="_blank" rel="noopener">
         <svg class="wa-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.4 1.4h.1A11.8 11.8 0 0 0 20.5 3.5z"/></svg>
         Consultar por WhatsApp
       </a>
-      <p class="pdp-reassure">El mensaje ya va escrito: solo completas fecha, barrio y dedicatoria.</p>
+      <p class="pdp-reassure">Te respondemos con opciones parecidas.</p>
       
           <dl class="product-delivery">
             <div><dt>Entregas</dt><dd>5:30–11:00 a.m. y 2:00–4:30 p.m.</dd></div>
-            <div><dt>Domicilio</dt><dd>Cali $12.000 · Ciudad del Campo $20.000 · Jamundí $30.000 · Yumbo $35.000 · Candelaria $40.000</dd></div>
+            <div><dt>Domicilio</dt><dd>Cali $12.000 · Ciudad del Campo $20.000 · Jamundí $30.000 · Yumbo $35.000 · Candelaria $40.000. Puede variar según la dirección exacta.</dd></div>
             <div><dt>Anticipación</dt><dd>Pide con 24 horas; en temporada alta, con 2 o 3 días.</dd></div>
             <div><dt>Pago</dt><dd>Nequi o transferencia Bancolombia, antes de preparar el pedido.</dd></div>
+            <div><dt>Cambios</dt><dd><a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20saber%20las%20condiciones%20para%20cambiar%20la%20fecha%20o%20cancelar%20un%20pedido" target="_blank" rel="noopener">Pregunta las condiciones</a> antes de pagar.</dd></div>
           </dl>
       <div class="product-share-row">
         <span class="product-share-label">Compartir</span>
@@ -354,7 +358,7 @@
       <a href="../../#faq">Preguntas</a>
     </div>
     <div class="footer-social">
-      <a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20desayunos" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+      <a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20desayunos" target="_blank" rel="noopener" aria-label="Consulta general por WhatsApp">💬</a>
       <a href="https://www.instagram.com/desayunosmananitasoficial" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
     </div>
     <div class="footer-copy">© 2026 Desayunos Mañanitas · Cali, Valle del Cauca · Tel: (304) 523-6602</div>
@@ -362,19 +366,22 @@
 </footer>
 
 <!-- STICKY CTA MÓVIL -->
-<div class="sticky-cta-bar">
+<aside class="sticky-cta-bar" aria-label="Pedir este desayuno">
   <div class="sticky-price-wrap">
     <span class="sticky-price">$100.000</span>
-    <span class="sticky-price-note">+ domicilio</span>
+    <span class="sticky-price-note" data-nota-precio>+ domicilio</span>
   </div>
   <a href="https://wa.me/573045236602?text=Hola%2C%20vi%20el%20Esencia%20que%20Florece%20en%20la%20p%C3%A1gina.%20%C2%BFTodav%C3%ADa%20lo%20pueden%20preparar%20o%20me%20recomiendan%20algo%20parecido%3F" class="sticky-wa-btn" target="_blank" rel="noopener">
-    <svg class="wa-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.4 1.4h.1A11.8 11.8 0 0 0 20.5 3.5z"/></svg> Consultar por WhatsApp
+    <svg class="wa-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.4 1.4h.1A11.8 11.8 0 0 0 20.5 3.5z"/></svg> Consultar <span class="sticky-largo">por WhatsApp</span>
   </a>
-</div>
+</aside>
 
 <!-- WhatsApp flotante -->
-<a href="https://wa.me/573045236602?text=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20desayunos" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="wa-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.4 1.4h.1A11.8 11.8 0 0 0 20.5 3.5z"/></svg></a>
+<aside aria-label="WhatsApp"><a href="https://wa.me/573045236602?text=Hola%2C%20vi%20el%20Esencia%20que%20Florece%20en%20la%20p%C3%A1gina.%20%C2%BFTodav%C3%ADa%20lo%20pueden%20preparar%20o%20me%20recomiendan%20algo%20parecido%3F" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Consultar por Esencia que Florece"><svg class="wa-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.2-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.4 1.4h.1A11.8 11.8 0 0 0 20.5 3.5z"/></svg></a></aside>
 
-<script src="../../js/product-page.js"></script>
+<script src="../../js/menu.js" defer></script>
+<script src="../../js/card.js" defer></script>
+<script src="../../js/pedido.js" defer></script>
+<script src="../../js/product-page.js" defer></script>
 </body>
 </html>

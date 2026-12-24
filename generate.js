@@ -35,6 +35,12 @@ function scanPhotos(productId) {
     .map(f => encodeURIComponent(f).replace(/%20/g, '%20'));
 }
 
+/** Cuadrito de la galería (200 px); si no existe, la miniatura normal */
+function miniFor(productId, photo) {
+  const name = path.parse(decodeURIComponent(photo)).name + '.webp';
+  return fs.existsSync(path.join(OUTPUT_DIR, productId, 'img', 'mini', name)) ? 'mini/' + encodeURIComponent(name) : thumbFor(productId, photo);
+}
+
 /** Miniatura WebP (creada con `npm run miniaturas`) o, si no existe, la foto original */
 function thumbFor(productId, photo) {
   const name = path.parse(decodeURIComponent(photo)).name + '.webp';
@@ -59,6 +65,75 @@ const { formatPrice, esc, waUrl: waLink } = CARD;
 function waAskLink(product) {
   const text = encodeURIComponent(`Hola, vi el ${product.name} en la página. ¿Todavía lo pueden preparar o me recomiendan algo parecido?`);
   return `https://wa.me/${WA_NUMBER}?text=${text}`;
+}
+
+// ── Piezas del pedido (tarifas y ocasiones vienen de js/card.js) ─────────────
+
+const ZONA_ICONOS = { cali: '🏙️', 'ciudad-del-campo': '🏘️', jamundi: '🌿', yumbo: '🏭', candelaria: '🌾' };
+const zonasTexto = CARD.ZONAS.map(z => `${z.nombre} ${formatPrice(z.precio)}`).join(' · ');
+const zonasOptions = '<option value="">Elige el municipio</option>' +
+  CARD.ZONAS.map(z => `<option value="${z.id}">${z.nombre} (+${formatPrice(z.precio)})</option>`).join('') +
+  '<option value="otro">Otro lugar</option>';
+
+/** Horas de entrega cada media hora; data-ini/data-fin sirven para avisar si falta poco */
+function horasOptions() {
+  const texto = min => {
+    const h = Math.floor(min / 60), m = String(min % 60).padStart(2, '0');
+    return `${h > 12 ? h - 12 : h}:${m} ${h < 12 ? 'a.m.' : 'p.m.'}`;
+  };
+  const reloj = min => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+  const grupo = (label, franja, ini, fin) => {
+    let html = `<optgroup label="${label}"><option value="${franja}" data-ini="${reloj(ini)}" data-fin="${reloj(fin)}">Cualquier hora, ${texto(ini)} a ${texto(fin)}</option>`;
+    for (let t = ini; t <= fin; t += 30) html += `<option value="${texto(t)}" data-ini="${reloj(t)}" data-fin="${reloj(t)}">${texto(t)}</option>`;
+    return html + '</optgroup>';
+  };
+  return '<option value="">Sin definir</option>' +
+    grupo('En la mañana', 'en la mañana, entre 5:30 y 11:00 a.m.', 330, 660) +
+    grupo('En la tarde', 'en la tarde, entre 2:00 y 4:30 p.m.', 840, 990);
+}
+
+/** Municipio, total y datos opcionales; js/pedido.js los lleva al mensaje de WhatsApp */
+function pedidoForm(product) {
+  return `<form class="pedido" id="pedido" data-name="${esc(product.name)}" data-price="${product.price}" autocomplete="off">
+        <div class="campo">
+          <label for="pedidoZona">¿Dónde entregamos tu sorpresa?</label>
+          <select id="pedidoZona" class="sort-select">${zonasOptions}</select>
+        </div>
+        <div aria-live="polite">
+          <div id="pedidoCuenta" hidden>
+            <dl class="pedido-cuenta">
+              <div><dt>Domicilio estimado</dt><dd id="pedidoDomicilio"></dd></div>
+              <div class="pedido-total"><dt>Total estimado</dt><dd id="pedidoTotal"></dd></div>
+            </dl>
+            <p class="campo-nota">El domicilio puede variar según la dirección exacta.</p>
+          </div>
+          <p class="campo-nota" id="pedidoOtraZona" hidden>Escríbenos tu barrio y te confirmamos si llegamos y cuánto cuesta.</p>
+        </div>
+        <details class="pedido-mas">
+          <summary>Personalizar mi sorpresa <span>(opcional)</span></summary>
+          <div class="pedido-campos">
+            <div class="campo">
+              <label for="pedidoFecha">Fecha deseada</label>
+              <input type="date" id="pedidoFecha" aria-describedby="pedidoFechaError">
+            </div>
+            <div class="campo">
+              <label for="pedidoHora">Hora deseada</label>
+              <select id="pedidoHora" class="sort-select">${horasOptions()}</select>
+            </div>
+            <p class="campo-error" id="pedidoFechaError" role="alert" hidden></p>
+            <div class="campo campo-ancho">
+              <label for="pedidoOcasion">Ocasión</label>
+              <select id="pedidoOcasion" class="sort-select"><option value="">Sin definir</option>${CARD.OCASIONES.map(o => `<option value="${o.id}">${o.nombre}</option>`).join('')}</select>
+            </div>
+            <div class="campo campo-ancho">
+              <label for="pedidoMensaje">Mensaje para la tarjeta</label>
+              <textarea id="pedidoMensaje" rows="2" maxlength="300" placeholder="¡Feliz cumpleaños! Te queremos mucho."></textarea>
+            </div>
+            <p class="campo-nota campo-ancho">Te confirmamos la fecha y la hora por WhatsApp. Lo que escribas aquí no se guarda.</p>
+          </div>
+        </details>
+        <p class="pedido-aviso" id="pedidoAviso" role="status" hidden></p>
+      </form>`;
 }
 
 const WA_INFO = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hola, quiero más información sobre los desayunos')}`;
@@ -105,6 +180,8 @@ function buildHTML(product, related, photos, photosMap) {
   const expired  = isExpired(product);
   const orderUrl = expired ? waAskLink(product) : waLink(product);
   const orderCta = expired ? 'Consultar por WhatsApp' : 'Pedir por WhatsApp';
+  // js/pedido.js mantiene al día todos los enlaces marcados con data-pedido
+  const orderAttr = expired ? '' : ' data-pedido';
   const texto = TEXTOS[product.id] || {};
   const canonicalUrl = `${BASE_URL}/productos/${product.id}/`;
   const hasPhotos = photos.length > 0;
@@ -113,7 +190,9 @@ function buildHTML(product, related, photos, photosMap) {
 
   // Las miniaturas miden 600 px de ancho; las originales, casi siempre 960 o más
   const mainThumb = hasPhotos ? thumbFor(product.id, photos[0]) : null;
-  const mainSrcset = hasPhotos && mainThumb !== photos[0] ? `img/${mainThumb} 600w, img/${photos[0]} 1200w` : '';
+  const coverWebp = hasPhotos && 'portada/' + encodeURIComponent(path.parse(decodeURIComponent(photos[0])).name + '.webp');
+  const bigPhoto  = hasPhotos && fs.existsSync(path.join(OUTPUT_DIR, product.id, 'img', decodeURIComponent(coverWebp))) ? coverWebp : photos[0];
+  const mainSrcset = hasPhotos && mainThumb !== photos[0] ? `img/${mainThumb} 600w, img/${bigPhoto} 1000w` : '';
   const mainSizes = '(min-width: 900px) 520px, 100vw';
 
   // ── Lightbox (siempre presente si hay fotos) ─────────────────
@@ -165,9 +244,10 @@ function buildHTML(product, related, photos, photosMap) {
   const deliveryHTML = `
           <dl class="product-delivery">
             <div><dt>Entregas</dt><dd>5:30–11:00 a.m. y 2:00–4:30 p.m.</dd></div>
-            <div><dt>Domicilio</dt><dd>Cali $12.000 · Ciudad del Campo $20.000 · Jamundí $30.000 · Yumbo $35.000 · Candelaria $40.000</dd></div>
+            <div><dt>Domicilio</dt><dd>${zonasTexto}. Puede variar según la dirección exacta.</dd></div>
             <div><dt>Anticipación</dt><dd>Pide con 24 horas; en temporada alta, con 2 o 3 días.</dd></div>
             <div><dt>Pago</dt><dd>Nequi o transferencia Bancolombia, antes de preparar el pedido.</dd></div>
+            <div><dt>Cambios</dt><dd><a href="${CARD.waAsk('Hola, quiero saber las condiciones para cambiar la fecha o cancelar un pedido')}" target="_blank" rel="noopener">Pregunta las condiciones</a> antes de pagar.</dd></div>
           </dl>`;
 
   // Schema.org Product + BreadcrumbList
@@ -206,7 +286,7 @@ function buildHTML(product, related, photos, photosMap) {
       },
       "shippingDetails": {
         "@type": "OfferShippingDetails",
-        "shippingRate": { "@type": "MonetaryAmount", "currency": "COP", "minValue": 12000, "maxValue": 40000 },
+        "shippingRate": { "@type": "MonetaryAmount", "currency": "COP", "minValue": Math.min(...CARD.ZONAS.map(z => z.precio)), "maxValue": Math.max(...CARD.ZONAS.map(z => z.precio)) },
         "shippingDestination": {
           "@type": "DefinedRegion",
           "addressCountry": "CO",
@@ -304,8 +384,10 @@ ${hasPhotos ? `<link rel="preload" href="img/${photos[0]}" as="image"${mainSrcse
 <link rel="stylesheet" href="../../css/sections.css">
 <link rel="stylesheet" href="../../css/responsive.css">
 <link rel="stylesheet" href="../../css/product.css">
+<noscript><style>.pedido { display: none; }</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <!-- NAVBAR -->
 <nav class="navbar" id="navbar">
@@ -313,20 +395,20 @@ ${hasPhotos ? `<link rel="preload" href="img/${photos[0]}" as="image"${mainSrcse
     <a href="../../" aria-label="Inicio - Desayunos Mañanitas">
       <img src="../../img/logo-nav.webp" alt="Desayunos Mañanitas" class="nav-logo" width="127" height="65" loading="eager">
     </a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
     <ul class="nav-links" id="navLinks">
       <li><a href="../../#catalogo">Catálogo</a></li>
       <li><a href="../../#envios">Envíos</a></li>
       <li><a href="../../#nosotros">Nosotros</a></li>
       <li><a href="../../#faq">Preguntas</a></li>
-      <li><a href="https://wa.me/${WA_NUMBER}?text=Hola%2C%20quiero%20hacer%20un%20pedido" class="nav-cta" target="_blank" rel="noopener">Pedir Ahora</a></li>
+      <li><a href="${orderUrl}" class="nav-cta"${orderAttr} target="_blank" rel="noopener">${orderCta}</a></li>
     </ul>
-    <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </nav>
 
-<main>
+<main id="contenido" tabindex="-1">
 ${lightboxHTML}
 
 <section class="pdp">
@@ -347,8 +429,8 @@ ${lightboxHTML}
         <div class="gallery-counter"><span id="galleryIdx">1</span> / ${photos.length}</div>` : ''}
       </div>
       ${photos.length > 1 ? `<div class="gallery-thumbs">${photos.map((p, i) => `
-        <button class="gallery-thumb${i === 0 ? ' active' : ''}" data-idx="${i}" aria-label="Ver foto ${i + 1}">
-          <img src="img/${thumbFor(product.id, p)}" alt="" width="72" height="72" loading="lazy" decoding="async">
+        <button class="gallery-thumb${i === 0 ? ' active' : ''}" data-idx="${i}" aria-label="Ver foto ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}>
+          <img src="img/${miniFor(product.id, p)}" alt="" width="72" height="72" loading="lazy" fetchpriority="low" decoding="async">
         </button>`).join('')}
       </div>` : ''}` : `<div class="pdp-nophoto" style="background:${product.gradient}" aria-hidden="true">${product.emoji}</div>`}
     </div>
@@ -361,11 +443,12 @@ ${lightboxHTML}
       ${texto.intro ? `<p class="pdp-intro">${esc(texto.intro)}</p>` : ''}
       ${texto.destacados ? `<ul class="pdp-extras">${texto.destacados.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       ${seasonHTML}
-      <a href="${orderUrl}" class="btn-wa-product" target="_blank" rel="noopener">
+      ${expired ? '' : pedidoForm(product)}
+      <a href="${orderUrl}" class="btn-wa-product"${orderAttr} target="_blank" rel="noopener">
         ${WA_SVG}
         ${orderCta}
       </a>
-      <p class="pdp-reassure">El mensaje ya va escrito: solo completas fecha, barrio y dedicatoria.</p>
+      <p class="pdp-reassure">${expired ? 'Te respondemos con opciones parecidas.' : 'El mensaje ya va escrito: completas en el chat lo que falte (barrio, fecha, hora o dedicatoria).'}</p>
       ${deliveryHTML}
       <div class="product-share-row">
         <span class="product-share-label">Compartir</span>
@@ -422,7 +505,7 @@ ${lightboxHTML}
       <a href="../../#faq">Preguntas</a>
     </div>
     <div class="footer-social">
-      <a href="${WA_INFO}" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+      <a href="${WA_INFO}" target="_blank" rel="noopener" aria-label="Consulta general por WhatsApp">💬</a>
       <a href="https://www.instagram.com/desayunosmananitasoficial" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
     </div>
     <div class="footer-copy">© ${new Date().getFullYear()} Desayunos Mañanitas · Cali, Valle del Cauca · Tel: (304) 523-6602</div>
@@ -430,20 +513,23 @@ ${lightboxHTML}
 </footer>
 
 <!-- STICKY CTA MÓVIL -->
-<div class="sticky-cta-bar">
+<aside class="sticky-cta-bar" aria-label="Pedir este desayuno">
   <div class="sticky-price-wrap">
     <span class="sticky-price">${formatPrice(product.price)}</span>
-    <span class="sticky-price-note">+ domicilio</span>
+    <span class="sticky-price-note" data-nota-precio>+ domicilio</span>
   </div>
-  <a href="${orderUrl}" class="sticky-wa-btn" target="_blank" rel="noopener">
-    ${WA_SVG} ${orderCta}
+  <a href="${orderUrl}" class="sticky-wa-btn"${orderAttr} target="_blank" rel="noopener">
+    ${WA_SVG} ${expired ? 'Consultar' : 'Pedir'} <span class="sticky-largo">por WhatsApp</span>
   </a>
-</div>
+</aside>
 
 <!-- WhatsApp flotante -->
-<a href="${WA_INFO}" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${WA_SVG}</a>
+<aside aria-label="WhatsApp"><a href="${orderUrl}" class="whatsapp-float"${orderAttr} target="_blank" rel="noopener" aria-label="${expired ? 'Consultar por' : 'Pedir'} ${esc(product.name)}${expired ? '' : ' por WhatsApp'}">${WA_SVG}</a></aside>
 
-<script src="../../js/product-page.js"></script>
+<script src="../../js/menu.js" defer></script>
+<script src="../../js/card.js" defer></script>
+<script src="../../js/pedido.js" defer></script>
+<script src="../../js/product-page.js" defer></script>
 </body>
 </html>`;
 }
@@ -582,6 +668,25 @@ replaceBetween(path.join(ROOT, 'index.html'), '<!-- catalogo-schema:inicio -->',
 replaceBetween(path.join(ROOT, 'index.html'), '<!-- catalogo:inicio -->', '<!-- catalogo:fin -->',
   '\n' + available.map(p => CARD.render(p, photosMap[p.id], TEXTOS[p.id])).join('\n') + '\n    ');
 
+// Municipios del selector y tarjetas de domicilio
+replaceBetween(path.join(ROOT, 'index.html'), '<!-- zonas:inicio -->', '<!-- zonas:fin -->', zonasOptions);
+replaceBetween(path.join(ROOT, 'index.html'), '<!-- tarifas:inicio -->', '<!-- tarifas:fin -->', '\n' + CARD.ZONAS.map(z => `      <div class="delivery-card">
+        <div class="delivery-icon" aria-hidden="true">${ZONA_ICONOS[z.id] || '📍'}</div>
+        <div class="delivery-city">${z.nombre}</div>
+        <div class="delivery-price">${formatPrice(z.precio)}</div>
+      </div>`).join('\n') + '\n      ');
+
+// Textos escritos a mano que citan precios: si quedan viejos, se avisa aquí y no lo descubre un cliente
+const minimo = formatPrice(Math.min(...available.map(p => p.price)));
+const sinEtiquetas = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/<\/?strong>/g, '');
+const homeTxt = sinEtiquetas('index.html');
+if (!homeTxt.includes(`Desde ${minimo}`)) throw new Error(`index.html: la portada debe decir "Desde ${minimo}"`);
+CARD.ZONAS.forEach(z => {
+  if (homeTxt.split(`${z.nombre} (${formatPrice(z.precio)})`).length < 3) throw new Error(`index.html: revisa la tarifa de ${z.nombre} en la pregunta de domicilios y en su JSON-LD`);
+  const llms = sinEtiquetas('llms.txt');
+  if (!llms.includes(`${z.nombre} ${formatPrice(z.precio)}`) || !llms.includes(`${z.nombre}: ${formatPrice(z.precio)}`)) throw new Error(`llms.txt: revisa la tarifa de ${z.nombre}`);
+});
+
 // Sitemap: home + lo que se puede pedir hoy, con sus fotos. lastmod solo cambia si cambió la página
 const sitemapFile = path.join(ROOT, 'sitemap.xml');
 const oldSitemap  = fs.existsSync(sitemapFile) ? fs.readFileSync(sitemapFile, 'utf8') : '';
@@ -620,10 +725,6 @@ ${t.ideal ? `- Ideal para: ${t.ideal.join(', ')}\n` : ''}- Incluye: ${p.includes
 - Decoración: ${clean(p.decoration)}${p.note && !/alusiva/.test(p.note) ? `\n- Nota: ${clean(p.note)}` : ''}`;
 }).join('\n\n')}
 `);
-
-// Generar js/photos-map.js para que catalog.js muestre fotos en el catálogo
-const mapContent = `// Generado automáticamente por generate.js — no editar\nvar PHOTOS_MAP = ${JSON.stringify(photosMap, null, 2)};\n`;
-fs.writeFileSync(path.join(ROOT, 'js', 'photos-map.js'), mapContent, 'utf8');
 
 console.log(`\n✅ ${generated} páginas generadas en /productos/`);
 console.log(`   Para publicar: haz commit y push a GitHub.\n`);

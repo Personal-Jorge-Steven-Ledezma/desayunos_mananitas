@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', () => {
     const scrolled = window.scrollY;
     const total    = document.documentElement.scrollHeight - window.innerHeight;
-    progressBar.style.width = (scrolled / total * 100) + '%';
+    progressBar.style.transform = 'scaleX(' + (total > 0 ? scrolled / total : 0) + ')';
   }, { passive: true });
 
   // ── Intersection Observer para animaciones ───────────────────
@@ -36,14 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
     '.related-card'
   ).forEach(el => observer.observe(el));
 
-  // ── Navbar scroll ────────────────────────────────────────────
-  const navbar = document.getElementById('navbar');
-  if (navbar) {
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 30);
-    }, { passive: true });
-  }
-
   // ── Botón copiar URL ─────────────────────────────────────────
   const copyBtn = document.getElementById('shareCopyBtn');
   if (copyBtn) {
@@ -64,27 +56,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ── Mobile toggle ────────────────────────────────────────────
-  const toggle = document.getElementById('mobileToggle');
-  const navLinks = document.getElementById('navLinks');
-  if (toggle && navLinks) {
-    toggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      toggle.classList.toggle('active', open);
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-        toggle.click();
-        toggle.focus();
-      }
-    });
-  }
-
   // Edición de temporada terminada: muestra el aviso (la página se generó antes de la fecha)
   document.querySelectorAll('.product-season-note[data-until]').forEach(el => {
-    if (new Date() > new Date(el.dataset.until + 'T23:59:59')) el.hidden = false;
+    if (new Date() <= new Date(el.dataset.until + 'T23:59:59')) return;
+    el.hidden = false;
+    // Ya no se pide: se consulta si todavía se puede preparar
+    const form = document.getElementById('pedido');
+    if (!form) return;
+    const url = CARD.waAsk('Hola, vi el ' + form.dataset.name + ' en la página. ¿Todavía lo pueden preparar o me recomiendan algo parecido?');
+    document.querySelectorAll('[data-pedido]').forEach(a => {
+      a.href = url;
+      a.removeAttribute('data-pedido');
+      a.innerHTML = a.innerHTML.replace('Pedir', 'Consultar');
+      if (a.hasAttribute('aria-label')) a.setAttribute('aria-label', 'Consultar por WhatsApp');
+    });
+    document.querySelector('.pdp-reassure').textContent = 'Te respondemos con opciones parecidas.';
+    form.remove();
   });
 
   // ── Galería en el cuerpo ─────────────────────────────────────

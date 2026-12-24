@@ -1,7 +1,7 @@
 /**
- * DESAYUNOS MAÑANITAS — Tarjeta de producto
- * La usan js/catalog.js (navegador) y generate.js (deja el catálogo escrito en index.html,
- * para Google y para las IA que no ejecutan JavaScript).
+ * DESAYUNOS MAÑANITAS — Tarifas, ocasiones, mensaje de WhatsApp y tarjeta de producto
+ * Lo usan el navegador (catalog.js, comparar.js, pedido.js) y generate.js, que deja las tarjetas
+ * escritas en index.html para Google y para las IA que no ejecutan JavaScript.
  */
 
 var CARD = (function () {
@@ -19,14 +19,75 @@ var CARD = (function () {
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  // Mensaje con los datos que siempre hay que preguntar: así el pedido llega completo
-  function waUrl(p) {
-    var msg = 'Hola, quiero pedir el ' + p.name + ' (' + formatPrice(p.price) + ' + domicilio).\n\n' +
-      'Fecha de entrega: \n' +
-      'Franja (5:30–11:00 a.m. o 2:00–4:30 p.m.): \n' +
-      'Barrio o municipio: \n' +
-      'Mensaje para la tarjeta: ';
-    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  // Domicilios: única fuente. generate.js los copia al home, a las fichas y a llms.txt
+  var ZONAS = [
+    { id: 'cali',             nombre: 'Cali',             precio: 12000 },
+    { id: 'ciudad-del-campo', nombre: 'Ciudad del Campo', precio: 20000 },
+    { id: 'jamundi',          nombre: 'Jamundí',          precio: 30000 },
+    { id: 'yumbo',            nombre: 'Yumbo',            precio: 35000 },
+    { id: 'candelaria',       nombre: 'Candelaria',       precio: 40000 }
+  ];
+
+  // Ocasiones del filtro. `ideal` se busca en la lista `ideal` de js/textos.js
+  var OCASIONES = [
+    { id: 'cumpleanos',  nombre: 'Cumpleaños',              para: 'un cumpleaños',        ideal: /^Cumpleaños|^15 años/ },
+    { id: 'aniversario', nombre: 'Aniversario',             para: 'un aniversario',       ideal: /^Aniversarios/ },
+    { id: 'amor',        nombre: 'Amor y Amistad o San Valentín', para: 'celebrar el amor', ideal: /^Amor y Amistad|^San Valentín/ },
+    { id: 'madre',       nombre: 'Día de la Madre',         para: 'el Día de la Madre',   ideal: /^Día de la Madre/ },
+    { id: 'grado',       nombre: 'Grado',                   para: 'un grado',             ideal: /^Grados|^Felicitaciones/ },
+    { id: 'ninos',       nombre: 'Niños',                   para: 'un niño o una niña',   ideal: /^Cumpleaños infantiles|^Día del Niño/ },
+    { id: 'detalle',     nombre: 'Un detalle porque sí',    para: 'dar un detalle',       ideal: /^Un detalle|^Agradecimientos/ }
+  ];
+
+  function byId(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function zona(id) { return byId(ZONAS, id); }
+  function ocasion(id) { return byId(OCASIONES, id); }
+  function esPara(texto, ocasionId) {
+    var o = ocasion(ocasionId);
+    return Boolean(o && texto && (texto.ideal || []).some(function (x) { return o.ideal.test(x); }));
+  }
+
+  // Municipio elegido: vale para todo el sitio mientras la pestaña siga abierta
+  var zonaMemoria = '';
+  function zonaElegida() {
+    try { return sessionStorage.getItem('municipio') || ''; } catch (e) { return zonaMemoria; }
+  }
+  function elegirZona(id) {
+    zonaMemoria = id;
+    try { id ? sessionStorage.setItem('municipio', id) : sessionStorage.removeItem('municipio'); } catch (e) { /* bloqueado */ }
+  }
+
+  /**
+   * Enlace de pedido. Lo que el cliente ya eligió va lleno; lo demás queda como plantilla
+   * para completar en WhatsApp. `d` = { zona, ocasion, fecha, hora, mensaje }, todo opcional.
+   */
+  function waUrl(p, d) {
+    d = d || {};
+    var z = zona(d.zona), o = ocasion(d.ocasion);
+    var lines = [
+      'Hola, quiero pedir el ' + p.name + (o ? ' para ' + o.para : '') + '.',
+      '',
+      'Desayuno: ' + formatPrice(p.price),
+      'Municipio: ' + (z ? z.nombre : '')
+    ];
+    if (z) lines.push('Domicilio estimado: ' + formatPrice(z.precio), 'Total estimado: ' + formatPrice(p.price + z.precio));
+    lines.push(
+      'Barrio: ',
+      'Fecha deseada: ' + (d.fecha || ''),
+      d.hora ? 'Hora deseada: ' + d.hora : 'Hora o franja (5:30–11:00 a.m. o 2:00–4:30 p.m.): ',
+      'Mensaje para la tarjeta: ' + (d.mensaje || ''),
+      '',
+      '¿Me confirman disponibilidad y valor final?'
+    );
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  // Pregunta general (sin producto): asesoría, otras zonas, condiciones
+  function waAsk(text) {
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
   }
 
   function render(p, photo, texto) {
@@ -39,7 +100,7 @@ var CARD = (function () {
       : '<div class="card-gradient" style="background:' + p.gradient + '"></div><div class="card-emoji" aria-hidden="true">' + p.emoji + '</div>';
 
     return [
-      '<article class="product-card">',
+      '<article class="product-card" data-id="' + p.id + '">',
         '<a href="' + href + '"' + tgtRel + ' class="card-visual" tabindex="-1" aria-hidden="true">',
           visual,
           p.badge ? '<span class="card-badge">' + esc(p.badge) + '</span>' : '',
@@ -60,7 +121,11 @@ var CARD = (function () {
     ].join('');
   }
 
-  return { WA: WA, WA_ICON: WA_ICON, formatPrice: formatPrice, esc: esc, waUrl: waUrl, render: render };
+  return {
+    WA: WA, WA_ICON: WA_ICON, ZONAS: ZONAS, OCASIONES: OCASIONES,
+    zona: zona, ocasion: ocasion, esPara: esPara, zonaElegida: zonaElegida, elegirZona: elegirZona,
+    formatPrice: formatPrice, esc: esc, waUrl: waUrl, waAsk: waAsk, render: render
+  };
 })();
 
 if (typeof module !== 'undefined') module.exports = CARD;

@@ -1,22 +1,18 @@
 /* ===== SEASONAL BANNER MOBILE ===== */
 @media (max-width: 768px) {
-  /* Compacto: el hero y el botón "Ver los desayunos" quedan más cerca */
-  .seasonal-banner { padding: 14px 16px; }
-  .seasonal-banner.is-on ~ .hero { padding-top: 24px; }
-  .seasonal-content {
-    flex-direction: column;
-    text-align: center;
-    gap: 12px;
-  }
-  .seasonal-title { padding: 0 36px; }
-  .seasonal-info {
-    text-align: center;
-  }
-  .seasonal-countdown {
-    justify-content: center;
-  }
-  .countdown-item { padding: 6px 10px; }
-  .countdown-number { font-size: 1.15rem; }
+  /* Compacto: el botón "Ver los desayunos" cabe en la primera pantalla */
+  .seasonal-banner { padding: 10px 12px; }
+  .seasonal-banner.is-on ~ .hero { padding-top: 16px; padding-bottom: 40px; }
+  .seasonal-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; text-align: left; }
+  .seasonal-info { display: contents; }
+  .seasonal-title { grid-column: 1 / -1; margin: 0; padding-right: 40px; font-size: 1.05rem; line-height: 1.3; }
+  .seasonal-desc { grid-column: 1 / -1; font-size: 0.82rem; line-height: 1.35; }
+  .seasonal-countdown { gap: 4px; margin: 0; justify-content: flex-start; }
+  .countdown-item { min-width: 36px; padding: 5px 3px; }
+  .countdown-number { font-size: 1rem; }
+  .countdown-label { font-size: 0.7rem; letter-spacing: 0; text-transform: none; }
+  .seasonal-cta { min-height: 44px; padding: 8px 12px; font-size: 0.82rem; }
+  .seasonal-dots { margin-top: 0; }
   .seasonal-emoji { display: none; }
 }
 
@@ -113,24 +109,27 @@
   /* ── Portada: foto arriba, texto centrado ── */
   .hero {
     min-height: 0;
-    padding: 104px 16px 56px;
+    padding: 98px 16px 48px;
   }
   .hero-inner {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 16px;
   }
   .hero-photo {
     order: -1;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     border-radius: 24px;
   }
   .hero-content { text-align: center; }
   .hero-promise {
     width: fit-content;
-    margin: 0 auto 24px;
+    margin: 16px auto 0;
     text-align: left;
   }
   .hero-promise li { font-size: 0.95rem; }
+  .hero-tagline { margin-bottom: 4px; }
+  .hero-title { margin-bottom: 10px; line-height: 1.25; }
+  .hero-facts { margin-bottom: 14px; font-size: 0.95rem; }
   .hero-buttons {
     flex-direction: column;
     gap: 4px;
@@ -156,7 +155,7 @@
   .occasion-emoji { font-size: 2.2rem; margin-bottom: 8px; }
   .occasion-title { font-size: 1rem; margin-bottom: 6px; }
   .occasion-desc { display: none; }
-  .occasion-cta { font-size: 0.82rem; }
+  .occasion-cta { padding: 0 14px; font-size: 0.85rem; }
   .card-name { font-size: 0.98rem; margin-bottom: 8px; }
   /* La frase dice qué hace distinto a cada desayuno: también se ve en móvil */
   .card-summary { font-size: 0.82rem; line-height: 1.4; -webkit-line-clamp: 3; margin-bottom: 10px; }
@@ -173,9 +172,18 @@
     font-size: 0.7rem;
     padding: 4px 10px;
   }
-  .catalog-filters { gap: 8px; }
-  .filter-category { gap: 8px; }
-  .filter-btn { padding: 8px 14px; font-size: 0.85rem; }
+  .catalog-tools { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .campo-buscar { grid-column: 1 / -1; }
+  .catalog-panel.open { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .catalog-panel .campo-check { grid-column: 1 / -1; margin-top: 0; }
+  .catalog-filters { margin-top: 14px; }
+  .filter-category { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .filter-btn { padding: 8px; font-size: 0.8rem; }
+  .catalog .section-header { margin-bottom: 18px; }
+  .catalog-bar .sort-select { padding: 8px 32px 8px 14px; font-size: 0.85rem; }
+  .catalog-bar { flex-wrap: wrap; margin: 10px auto 12px; }
+  .catalog-status { flex-basis: 100%; }
+  .catalog-bar .link-btn { margin-right: auto; }
 
   .whatsapp-float {
     width: 56px; height: 56px;
@@ -188,7 +196,7 @@
   }
 
   /* Menos aire entre secciones: la página se recorre más rápido */
-  main > section:not(.hero):not(.seasonal-banner):not([class*="product-"]) { padding: 56px 16px; }
+  main > section:not(.hero):not(.pdp):not(.seasonal-banner):not([class*="product-"]) { padding: 56px 16px; }
   .section-header { margin-bottom: 32px; }
   .section-title--handle { font-size: 1.45rem; }
 
@@ -229,10 +237,12 @@
   .occasions-grid,
   .instagram-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .features-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .hero-photo { aspect-ratio: 2 / 1; }
+  .hero-photo { aspect-ratio: 5 / 2; }
+  .filter-category { grid-template-columns: repeat(4, auto); }
 }
 
 /* Celulares muy angostos: la frase de la tarjeta se lee completa */
 @media (max-width: 345px) {
+  .seasonal-cta { padding: 8px 8px; font-size: 0.78rem; gap: 4px; }
   .card-summary { display: block; }
 }
