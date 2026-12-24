@@ -8,13 +8,17 @@ Sitio web estático (HTML/CSS/JS vanilla) para desayunos sorpresa a domicilio en
 |---|---|
 | `js/products.js` | **Fuente de verdad** — array `PRODUCTS` con todos los productos |
 | `js/textos.js` | Textos de venta por producto (foto principal, gancho, destacados, intro, ocasiones). Solo hechos que estén en `products.js`; va aparte porque `import-excel.js` reescribe ese archivo |
-| `js/card.js` | Tarjeta del catálogo y enlace de WhatsApp; la usan `catalog.js` y `generate.js` |
-| `generate.js` | Script Node que genera `productos/[id]/index.html` + `js/photos-map.js` |
+| `js/card.js` | **Única fuente** de tarifas de domicilio (`ZONAS`), ocasiones del filtro (`OCASIONES`), mensaje de WhatsApp (`waUrl`) y tarjeta del catálogo |
+| `js/catalog.js` | Búsqueda, filtros, orden y total con domicilio. Muestra u oculta las tarjetas ya escritas en `index.html`, no las reconstruye |
+| `js/comparar.js` | Ventana "Comparar desayunos" del home |
+| `js/pedido.js` | Municipio, fecha, hora, ocasión y dedicatoria en la ficha; actualiza todos los enlaces con `data-pedido` |
+| `js/menu.js` | Menú móvil (home y fichas) |
+| `generate.js` | Script Node que genera `productos/[id]/index.html` y lo generado del home, `sitemap.xml` y `llms.txt` |
 | `index.html` | Home completo con todas las secciones hardcodeadas |
 | `css/sections.css` | Estilos de secciones del home (incluyendo ediciones especiales) |
 | `css/components.css` | Estilos de `.product-card`, navbar, badges |
 | `llms.txt` | Resumen para IA. El catálogo entre las marcas `catalogo` lo escribe `generate.js`; el resto (domicilios, pagos, FAQ) se edita a mano |
-| `miniaturas.js` | `npm run miniaturas`: crea `productos/[id]/img/thumb/*.webp` (600 px) para catálogo, galería y relacionados |
+| `miniaturas.js` | `npm run miniaturas`: crea `productos/[id]/img/thumb/*.webp` (600 px) para catálogo y relacionados, `img/mini/*.webp` (200 px) para la galería y `img/portada/*.webp` (1000 px) de la foto principal |
 | `plantillas/edicion-temporada.html` + `css/ediciones.css` | Plantilla y estilos de las ediciones de temporada (fuera del home cuando no hay una activa) |
 
 ## Flujo obligatorio al modificar productos
@@ -27,7 +31,7 @@ node generate.js
 
 Si no se corren las miniaturas, `generate.js` usa la foto original (funciona, pero el catálogo pesa más).
 
-Esto regenera todas las páginas individuales y actualiza `js/photos-map.js`, `sitemap.xml`, el catálogo de `llms.txt` y, en `index.html`, las tarjetas (marcas `catalogo`) y los datos estructurados (marcas `catalogo-schema`). **Nunca editar `productos/[id]/index.html` directamente** — se sobreescribe con `generate.js`.
+Esto regenera todas las páginas individuales y actualiza `sitemap.xml`, el catálogo de `llms.txt` y, en `index.html`, las tarjetas (marcas `catalogo`), los municipios (`zonas`), las tarifas (`tarifas`) y los datos estructurados (marcas `catalogo-schema`). **Nunca editar `productos/[id]/index.html` directamente** — se sobreescribe con `generate.js`.
 
 ## Estructura de un producto en products.js
 
@@ -91,9 +95,11 @@ Cada edición tiene:
 
 - Variables en `css/base.css` — usar siempre `var(--pink-deep)` etc., nunca hex directos en secciones generales
 - Contraste: texto blanco solo sobre `--pink-ink`/`--pink-ink-dark` (rosa) o `--wa-green`/`--wa-green-dark` (WhatsApp); `--pink-main` no da contraste para texto
-- Mensaje de WhatsApp de cada producto: plantilla con fecha, franja, barrio y mensaje de tarjeta (`waUrl` en `js/card.js`)
+- Mensaje de WhatsApp de cada producto: `waUrl` en `js/card.js`; lo que el cliente no eligió queda en blanco para completar en el chat
+- La fecha, la hora y la dedicatoria nunca se guardan; solo municipio y filtros, en `sessionStorage`
+- Nada se mueve solo: testimonios y banner avanzan a mano (WCAG 2.2.2)
 - El banner de temporada (`js/seasonal.js`) se carga justo después de su sección, no al final: así no empuja la página
-- Catálogo: tarjetas compactas, filtros por presupuesto (`data-filter="min-max"`), 12 visibles y botón "Ver más"
+- Catálogo: tarjetas compactas, filtros por precio (`data-filter="min-max"`, sin huecos entre rangos), 12 visibles y botón "Ver más"
 - Tipografías: `Great Vibes` (títulos cursivos), `Playfair Display` (h1/h2), `Quicksand` (cuerpo)
 - Border radius: `var(--radius)` = 20px, `var(--radius-sm)` = 12px
 - Para ediciones especiales el patrón de la clase de sección es: `.madre-section` o `.padre-section`
@@ -107,7 +113,7 @@ Cada edición tiene:
 ## Al terminar cambios importantes
 
 1. Correr `node generate.js` si se tocó `products.js` o se agregaron fotos
-2. Producto nuevo: agregar su entrada en `js/textos.js`. Si cambian domicilios, horarios o pagos, actualizar `llms.txt`
+2. Producto nuevo: agregar su entrada en `js/textos.js`. Si cambian los domicilios, editar `ZONAS` en `js/card.js`; `generate.js` avisa si la FAQ o `llms.txt` quedaron con tarifas viejas. Si cambian horarios o pagos, actualizar `llms.txt`, la FAQ, `generate.js` y las horas de `horasOptions`
 3. Hacer commit y push a GitHub para publicar en producción
 
 ## Comandos disponibles

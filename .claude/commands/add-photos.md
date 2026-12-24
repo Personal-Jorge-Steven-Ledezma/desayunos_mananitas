@@ -49,12 +49,12 @@ Si el producto tiene una tarjeta hardcodeada en `index.html` (ediciones especial
 </div>
 ```
 
-## Paso 5 — Verificar photos-map.js
+## Paso 5 — Verificar el catálogo
 
-Después de `node generate.js`, revisar que `js/photos-map.js` incluya la foto del producto:
+Después de `node generate.js`, revisar que la tarjeta del home use la foto del producto:
 
 ```bash
-grep '"[id]"' js/photos-map.js
+grep -o 'productos/[id]/img/thumb/[^"]*' index.html
 ```
 
 Debe mostrar algo como: `"[id]": "productos/[id]/img/[foto]"`
@@ -65,7 +65,6 @@ Esto hace que la foto también aparezca en el catálogo general.
 
 Hacer commit con los archivos modificados y push a GitHub.
 Los archivos que cambian típicamente:
-- `js/photos-map.js`
+- `index.html`
 - `productos/[id]/index.html`
-- `index.html` (si se actualizó la card del home)
 - Las fotos nuevas en `productos/[id]/img/`
