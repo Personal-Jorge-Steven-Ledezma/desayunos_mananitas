@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.15 });
 
   document.querySelectorAll(
-    '.product-includes-list li, .product-decoration-box, .product-action-panel, .related-card'
+    '.related-card'
   ).forEach(el => observer.observe(el));
 
   // ── Navbar scroll ────────────────────────────────────────────
@@ -64,32 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ── Confetti de corazones al cargar ─────────────────────────
-  const confettiColors = ['#e8829e', '#c4507a', '#c9a96e', '#f48fb1', '#ffffff'];
-  const confettiSymbols = ['♥', '✦', '✿', '★', '♡'];
-
-  const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (let i = 0; i < (lessMotion ? 0 : 20); i++) {
-    setTimeout(() => {
-      const el = document.createElement('span');
-      el.className = 'confetti-piece';
-      el.textContent = confettiSymbols[Math.floor(Math.random() * confettiSymbols.length)];
-      el.style.cssText = `
-        left: ${Math.random() * 100}vw;
-        color: ${confettiColors[Math.floor(Math.random() * confettiColors.length)]};
-        font-size: ${10 + Math.random() * 16}px;
-        animation-duration: ${2 + Math.random() * 3}s;
-        animation-delay: ${Math.random() * 1.5}s;
-        border-radius: 0;
-        background: none;
-        width: auto;
-        height: auto;
-      `;
-      document.body.appendChild(el);
-      el.addEventListener('animationend', () => el.remove());
-    }, i * 80);
-  }
-
   // ── Mobile toggle ────────────────────────────────────────────
   const toggle = document.getElementById('mobileToggle');
   const navLinks = document.getElementById('navLinks');
@@ -112,10 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.product-season-note[data-until]').forEach(el => {
     if (new Date() > new Date(el.dataset.until + 'T23:59:59')) el.hidden = false;
   });
-
-  // ── Ken Burns en la foto del hero ────────────────────────────
-  const heroBg = document.getElementById('heroBg');
-  heroBg && setTimeout(() => heroBg.classList.add('zooming'), 100);
 
   // ── Galería en el cuerpo ─────────────────────────────────────
   const photos = window.GALLERY_PHOTOS || [];
@@ -143,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (galleryMainImg) {
       galleryMainImg.style.opacity = '0';
       setTimeout(() => {
+        galleryMainImg.removeAttribute('srcset');
         galleryMainImg.src = photos[current];
         galleryMainImg.style.opacity = '1';
       }, 150);

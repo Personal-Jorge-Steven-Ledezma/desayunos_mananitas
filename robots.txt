@@ -1,52 +1,10 @@
 # Robots.txt - Desayunos Mañanitas
-# https://www.desayunosmananitas.com
+# Todo el sitio está abierto a buscadores (Google, Bing) y a los asistentes de IA
+# (ChatGPT, Claude, Perplexity, Gemini). Resumen para IA: https://desayunosmananitas.com/llms.txt
 
 User-agent: *
 Allow: /
-Disallow: /img/favicon.ico
+Disallow: /*.xlsx$
+Disallow: /plantillas/
 
-# Sitemap
-Sitemap: https://www.desayunosmananitas.com/sitemap.xml
-
-# ── Motores de búsqueda tradicionales ──
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 2
-
-# ── Crawlers de IA — permitir indexación ──
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: Gemini-Web
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Meta-ExternalAgent
-Allow: /
-
-User-agent: Bytespider
-Allow: /
+Sitemap: https://desayunosmananitas.com/sitemap.xml

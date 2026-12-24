@@ -177,6 +177,21 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.card-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+  list-style: none;
+}
+.card-extras li {
+  padding: 3px 10px;
+  border-radius: 50px;
+  background: var(--pink-pale);
+  color: var(--text-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
 .card-footer {
   display: flex;
   align-items: center;

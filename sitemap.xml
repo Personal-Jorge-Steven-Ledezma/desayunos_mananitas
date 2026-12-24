@@ -1,221 +1,188 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-  <!-- Página principal -->
+<!-- Lo escribe generate.js, no editar -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://www.desayunosmananitas.com/</loc>
-    <lastmod>2026-05-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://desayunosmananitas.com/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
-
-  <!-- Páginas de producto — Catálogo 2026 -->
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/mini-brunch/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/mini-brunch/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/mini-brunch/img/WhatsApp%20Image%202026-04-12%20at%202.42.44%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/mini-brunch/img/WhatsApp%20Image%202026-04-12%20at%202.42.44%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/mini-brunch/img/WhatsApp%20Image%202026-04-12%20at%202.42.44%20PM%20(2).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/mini-brunch/img/WhatsApp%20Image%202026-04-12%20at%202.42.44%20PM%20(3).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/mini-brunch/img/WhatsApp%20Image%202026-04-12%20at%202.42.44%20PM%20(4).jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/petit-brunch/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/petit-brunch/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/petit-brunch/img/WhatsApp%20Image%202026-04-12%20at%203.04.39%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/petit-brunch/img/WhatsApp%20Image%202026-04-12%20at%203.05.11%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-capitulo-de-amor/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-capitulo-de-amor/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-capitulo-de-amor/img/WhatsApp%20Image%202026-04-12%20at%2012.15.24%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-capitulo-de-amor/img/WhatsApp%20Image%202026-04-12%20at%2012.15.01%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-capitulo-de-amor/img/WhatsApp%20Image%202026-04-12%20at%2012.15.02%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-capitulo-de-amor/img/WhatsApp%20Image%202026-04-12%20at%2012.15.02%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/royal-brunch/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/royal-brunch/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/royal-brunch/img/WhatsApp%20Image%202026-04-12%20at%203.11.55%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/royal-brunch/img/WhatsApp%20Image%202026-04-12%20at%203.11.55%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/royal-brunch/img/WhatsApp%20Image%202026-04-12%20at%203.11.55%20PM%20(3).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/royal-brunch/img/WhatsApp%20Image%202026-04-12%20at%203.11.56%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/royal-brunch/img/WhatsApp%20Image%202026-04-12%20at%203.11.56%20PM%20(3).jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-coquette-clasico/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-coquette-clasico/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-coquette-clasico/img/WhatsApp%20Image%202026-04-12%20at%201.28.23%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-coquette-clasico/img/WhatsApp%20Image%202026-04-12%20at%201.28.25%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-coquette-clasico/img/WhatsApp%20Image%202026-04-12%20at%201.28.25%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-coquette-clasico/img/WhatsApp%20Image%202026-04-12%20at%201.28.26%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-coquette-clasico/img/WhatsApp%20Image%202026-04-12%20at%201.28.27%20PM%20(1).jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-le-petit-waffle/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-le-petit-waffle/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-le-petit-waffle/img/WhatsApp%20Image%202026-04-12%20at%202.14.27%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-le-petit-waffle/img/WhatsApp%20Image%202026-04-12%20at%202.14.27%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-le-petit-waffle/img/WhatsApp%20Image%202026-04-12%20at%202.14.28%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-le-petit-waffle/img/WhatsApp%20Image%202026-04-12%20at%202.14.28%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-oliva/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-oliva/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-oliva/img/WhatsApp%20Image%202026-04-12%20at%202.38.15%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-oliva/img/WhatsApp%20Image%202026-04-12%20at%202.38.15%20PM%20(2).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-oliva/img/WhatsApp%20Image%202026-04-12%20at%202.38.15%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-mes-amies/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-mes-amies/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-mes-amies/img/WhatsApp%20Image%202026-04-12%20at%202.19.30%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-mes-amies/img/WhatsApp%20Image%202026-04-12%20at%202.19.29%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-mes-amies/img/WhatsApp%20Image%202026-04-12%20at%202.19.30%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-mes-amies/img/WhatsApp%20Image%202026-04-12%20at%202.19.31%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-mes-amies/img/WhatsApp%20Image%202026-04-12%20at%202.19.31%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-chic/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-chic/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-chic/img/WhatsApp%20Image%202026-04-12%20at%2012.28.24%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-chic/img/WhatsApp%20Image%202026-04-12%20at%2012.28.24%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-chic/img/WhatsApp%20Image%202026-04-12%20at%2012.28.24%20PM%20(2).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-chic/img/WhatsApp%20Image%202026-04-12%20at%2012.28.24%20PM%20(3).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-chic/img/WhatsApp%20Image%202026-04-12%20at%2012.28.25%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-aventure-matinale/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-amelie/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-amelie/img/WhatsApp%20Image%202026-04-12%20at%2011.58.47%20AM%20(3).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-amelie/img/WhatsApp%20Image%202026-04-12%20at%2011.58.47%20AM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-amelie/img/WhatsApp%20Image%202026-04-12%20at%2011.58.47%20AM%20(2).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-amelie/img/WhatsApp%20Image%202026-04-12%20at%2011.58.47%20AM%20(4).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-amelie/img/WhatsApp%20Image%202026-04-12%20at%2011.58.47%20AM%20(5).jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-amelie/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-cherie/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-cherie/img/WhatsApp%20Image%202026-04-12%20at%2012.26.30%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-cherie/img/WhatsApp%20Image%202026-04-12%20at%2012.26.28%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-cherie/img/WhatsApp%20Image%202026-04-12%20at%2012.26.28%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-cherie/img/WhatsApp%20Image%202026-04-12%20at%2012.26.31%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-cherie/img/WhatsApp%20Image%202026-04-12%20at%2012.26.31%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-cherie/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-clasicc/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-clasicc/img/WhatsApp%20Image%202026-04-12%20at%2012.32.35%20PM%20(2).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-clasicc/img/WhatsApp%20Image%202026-04-12%20at%2012.32.35%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-clasicc/img/WhatsApp%20Image%202026-04-12%20at%2012.32.35%20PM%20(3).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-clasicc/img/WhatsApp%20Image%202026-04-12%20at%2012.32.35%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-clasicc/img/WhatsApp%20Image%202026-04-12%20at%2012.32.36%20PM%20(1).jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-clasicc/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-amor-de-pelicula/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-amor-de-pelicula/img/WhatsApp%20Image%202026-04-12%20at%2012.06.24%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-amor-de-pelicula/img/WhatsApp%20Image%202026-04-12%20at%2012.06.20%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-amor-de-pelicula/img/WhatsApp%20Image%202026-04-12%20at%2012.06.24%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-amor-de-pelicula/img/WhatsApp%20Image%202026-04-12%20at%2012.06.25%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-amor-de-pelicula/img/WhatsApp%20Image%202026-04-12%20at%2012.06.25%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-amor-de-pelicula/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-premium/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-premium/img/WhatsApp%20Image%202026-04-12%20at%202.40.16%20PM%20(2).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-premium/img/WhatsApp%20Image%202026-04-12%20at%202.40.14%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-premium/img/WhatsApp%20Image%202026-04-12%20at%202.40.16%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-premium/img/WhatsApp%20Image%202026-04-12%20at%202.40.16%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-premium/img/WhatsApp%20Image%202026-04-12%20at%202.40.17%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-premium/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-criollo-chic/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-criollo-chic/img/WhatsApp%20Image%202026-04-12%20at%201.44.21%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-criollo-chic/img/WhatsApp%20Image%202026-04-12%20at%201.44.21%20PM%20(3).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-criollo-chic/img/WhatsApp%20Image%202026-04-12%20at%201.44.21%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-criollo-chic/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-dulce-amanecer/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-dulce-amanecer/img/WhatsApp%20Image%202026-04-12%20at%201.47.38%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-dulce-amanecer/img/WhatsApp%20Image%202026-04-12%20at%201.47.36%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-dulce-amanecer/img/WhatsApp%20Image%202026-04-12%20at%201.47.36%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-dulce-amanecer/img/WhatsApp%20Image%202026-04-12%20at%201.47.37%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-dulce-amanecer/img/WhatsApp%20Image%202026-04-12%20at%201.47.38%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-dulce-amanecer/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-coquette/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-coquette/img/WhatsApp%20Image%202026-04-12%20at%201.43.00%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-coquette/img/WhatsApp%20Image%202026-04-12%20at%201.42.59%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-coquette/img/WhatsApp%20Image%202026-04-12%20at%201.42.59%20PM%20(2).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-coquette/img/WhatsApp%20Image%202026-04-12%20at%201.42.59%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-coquette/img/WhatsApp%20Image%202026-04-12%20at%201.43.00%20PM%20(2).jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-coquette/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-je-taime/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-je-taime/img/WhatsApp%20Image%202026-04-12%20at%202.08.18%20PM%20(2).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-je-taime/img/WhatsApp%20Image%202026-04-12%20at%202.08.18%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-je-taime/img/WhatsApp%20Image%202026-04-12%20at%202.08.18%20PM%20(3).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-je-taime/img/WhatsApp%20Image%202026-04-12%20at%202.08.18%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-je-taime/img/WhatsApp%20Image%202026-04-12%20at%202.08.19%20PM%20(1).jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-je-taime/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-kk/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-kk/img/WhatsApp%20Image%202026-04-12%20at%202.11.54%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-kk/img/WhatsApp%20Image%202026-04-12%20at%202.11.55%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-kk/img/WhatsApp%20Image%202026-04-12%20at%202.11.55%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-kk/img/WhatsApp%20Image%202026-04-12%20at%202.11.56%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-kk/img/WhatsApp%20Image%202026-04-12%20at%202.11.56%20PM%20(2).jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-kk/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-le-petit-tresor/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-le-petit-tresor/img/WhatsApp%20Image%202026-04-12%20at%203.19.42%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-le-petit-tresor/img/WhatsApp%20Image%202026-04-12%20at%203.19.40%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-le-petit-tresor/img/WhatsApp%20Image%202026-04-12%20at%203.19.43%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-le-petit-tresor/img/WhatsApp%20Image%202026-04-12%20at%203.19.43%20PM%20(2).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-le-petit-tresor/img/WhatsApp%20Image%202026-04-12%20at%203.19.44%20PM.jpeg</image:loc></image:image>
   </url>
-
   <url>
-    <loc>https://www.desayunosmananitas.com/productos/brunch-le-petit-tresor/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://desayunosmananitas.com/productos/brunch-aventure-matinale/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-aventure-matinale/img/WhatsApp%20Image%202026-04-12%20at%203.35.48%20PM.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-aventure-matinale/img/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(1).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-aventure-matinale/img/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(2).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-aventure-matinale/img/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(3).jpeg</image:loc></image:image>
+    <image:image><image:loc>https://desayunosmananitas.com/productos/brunch-aventure-matinale/img/WhatsApp%20Image%202026-04-12%20at%203.35.49%20PM%20(4).jpeg</image:loc></image:image>
   </url>
-
-  <!-- Edición Día del Niño 2026 -->
-  <url>
-    <loc>https://www.desayunosmananitas.com/productos/princesa-peach-dulce-galaxy/</loc>
-    <lastmod>2026-05-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.desayunosmananitas.com/productos/galaxy-girl-nivel-estrella/</loc>
-    <lastmod>2026-05-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.desayunosmananitas.com/productos/nivel-1-aventura-mario/</loc>
-    <lastmod>2026-05-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://www.desayunosmananitas.com/productos/power-up-bros-desayuno-pro/</loc>
-    <lastmod>2026-05-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Edición Día de la Madre 2026 · Un Jardín Para Ella -->
-  <url>
-    <loc>https://www.desayunosmananitas.com/productos/esencia-que-florece/</loc>
-    <lastmod>2026-05-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-
-  <url>
-    <loc>https://www.desayunosmananitas.com/productos/legado-que-florece/</loc>
-    <lastmod>2026-05-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-
-  <url>
-    <loc>https://www.desayunosmananitas.com/productos/tu-amor-permanece/</loc>
-    <lastmod>2026-05-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-
-  <url>
-    <loc>https://www.desayunosmananitas.com/productos/amor-eterno/</loc>
-    <lastmod>2026-05-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-
 </urlset>

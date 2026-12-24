@@ -7,11 +7,13 @@ Sitio web estático (HTML/CSS/JS vanilla) para desayunos sorpresa a domicilio en
 | Archivo | Rol |
 |---|---|
 | `js/products.js` | **Fuente de verdad** — array `PRODUCTS` con todos los productos |
+| `js/textos.js` | Textos de venta por producto (foto principal, gancho, destacados, intro, ocasiones). Solo hechos que estén en `products.js`; va aparte porque `import-excel.js` reescribe ese archivo |
+| `js/card.js` | Tarjeta del catálogo y enlace de WhatsApp; la usan `catalog.js` y `generate.js` |
 | `generate.js` | Script Node que genera `productos/[id]/index.html` + `js/photos-map.js` |
 | `index.html` | Home completo con todas las secciones hardcodeadas |
 | `css/sections.css` | Estilos de secciones del home (incluyendo ediciones especiales) |
 | `css/components.css` | Estilos de `.product-card`, navbar, badges |
-| `llms.txt` | Contexto para LLMs — mantener actualizado con cada cambio |
+| `llms.txt` | Resumen para IA. El catálogo entre las marcas `catalogo` lo escribe `generate.js`; el resto (domicilios, pagos, FAQ) se edita a mano |
 | `miniaturas.js` | `npm run miniaturas`: crea `productos/[id]/img/thumb/*.webp` (600 px) para catálogo, galería y relacionados |
 | `plantillas/edicion-temporada.html` + `css/ediciones.css` | Plantilla y estilos de las ediciones de temporada (fuera del home cuando no hay una activa) |
 
@@ -25,7 +27,7 @@ node generate.js
 
 Si no se corren las miniaturas, `generate.js` usa la foto original (funciona, pero el catálogo pesa más).
 
-Esto regenera todas las páginas individuales y actualiza `js/photos-map.js`, `sitemap.xml` y el catálogo en datos estructurados de `index.html` (entre las marcas `catalogo-schema`). **Nunca editar `productos/[id]/index.html` directamente** — se sobreescribe con `generate.js`.
+Esto regenera todas las páginas individuales y actualiza `js/photos-map.js`, `sitemap.xml`, el catálogo de `llms.txt` y, en `index.html`, las tarjetas (marcas `catalogo`) y los datos estructurados (marcas `catalogo-schema`). **Nunca editar `productos/[id]/index.html` directamente** — se sobreescribe con `generate.js`.
 
 ## Estructura de un producto en products.js
 
@@ -52,7 +54,6 @@ Esto regenera todas las páginas individuales y actualiza `js/photos-map.js`, `s
 1. Poner `active: false` en `js/products.js` (y "Activo: NO" en el Excel, o `import-excel.js` lo vuelve a publicar)
 2. Correr `node generate.js`: lo saca del catálogo, relacionados, `sitemap.xml` y datos estructurados del home,
    y deja en su enlace un aviso de "ya no está disponible" (noindex) con 3 opciones de precio parecido
-3. Quitarlo de `llms.txt` y ajustar el número de opciones
 
 Para volver a publicarlo: `active: true` y `node generate.js`.
 
@@ -61,7 +62,7 @@ Para volver a publicarlo: `active: true` y `node generate.js`.
 ```
 productos/[id]/
   index.html     ← auto-generado, NO editar
-  img/           ← subir fotos aquí (se ordenan alfabéticamente, primera = foto principal)
+  img/           ← subir fotos aquí (se ordenan alfabéticamente, primera = foto principal, salvo que js/textos.js indique otra en `foto`)
 ```
 
 ## Ediciones especiales de temporada
@@ -90,17 +91,23 @@ Cada edición tiene:
 
 - Variables en `css/base.css` — usar siempre `var(--pink-deep)` etc., nunca hex directos en secciones generales
 - Contraste: texto blanco solo sobre `--pink-ink`/`--pink-ink-dark` (rosa) o `--wa-green`/`--wa-green-dark` (WhatsApp); `--pink-main` no da contraste para texto
-- Mensaje de WhatsApp de cada producto: plantilla con fecha, franja, barrio y mensaje de tarjeta (`waUrl` en `js/catalog.js` y `waLink` en `generate.js` — mantenerlos iguales)
+- Mensaje de WhatsApp de cada producto: plantilla con fecha, franja, barrio y mensaje de tarjeta (`waUrl` en `js/card.js`)
 - El banner de temporada (`js/seasonal.js`) se carga justo después de su sección, no al final: así no empuja la página
 - Catálogo: tarjetas compactas, filtros por presupuesto (`data-filter="min-max"`), 12 visibles y botón "Ver más"
 - Tipografías: `Great Vibes` (títulos cursivos), `Playfair Display` (h1/h2), `Quicksand` (cuerpo)
 - Border radius: `var(--radius)` = 20px, `var(--radius-sm)` = 12px
 - Para ediciones especiales el patrón de la clase de sección es: `.madre-section` o `.padre-section`
 
+## SEO
+
+- Dirección oficial sin www (`BASE_URL` en `generate.js`, igual que `CNAME`): con www hay una redirección
+- No poner `aggregateRating` propio en el schema: Google no admite calificaciones que el negocio se da a sí mismo
+- `img/compartir.jpg` (1200×630) es la imagen al compartir el enlace del home
+
 ## Al terminar cambios importantes
 
 1. Correr `node generate.js` si se tocó `products.js` o se agregaron fotos
-2. Actualizar `llms.txt` con los nuevos productos o secciones
+2. Producto nuevo: agregar su entrada en `js/textos.js`. Si cambian domicilios, horarios o pagos, actualizar `llms.txt`
 3. Hacer commit y push a GitHub para publicar en producción
 
 ## Comandos disponibles

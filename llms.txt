@@ -1,71 +1,175 @@
 # Desayunos Mañanitas
 
-> Desayunos y brunch sorpresa a domicilio en Cali, Valle del Cauca, Colombia. Preparados con ingredientes frescos, cajas decorativas y detalles personalizados. Entrega desde las 5:30 a.m.
+> Desayunos y brunch sorpresa a domicilio en Cali, Colombia. Cada pedido llega decorado, con tarjeta y mensaje personalizado, desde las 5:30 a.m. Se piden por WhatsApp al +57 304 523 6602.
 
-## Qué hacemos
+## Datos clave
 
-Somos un servicio de desayunos sorpresa a domicilio en Cali (Colombia). Ofrecemos brunch artesanales con presentación premium para ocasiones especiales: cumpleaños, aniversarios, Día de la Madre, Día del Padre, Día del Niño, San Valentín, graduaciones y más.
+- Qué es: servicio de desayunos sorpresa a domicilio (no es un restaurante con mesas)
+- Cobertura y domicilio: Cali $12.000, Ciudad del Campo $20.000, Jamundí $30.000, Yumbo $35.000, Candelaria $40.000. Puede variar según la dirección
+- Entregas: todos los días, de 5:30 a 11:00 a.m. y de 2:00 a 4:30 p.m.
+- Anticipación: 24 horas; en fechas como el Día de la Madre, 2 o 3 días
+- Cómo pedir: [WhatsApp +57 304 523 6602](https://wa.me/573045236602) con fecha, franja, barrio y mensaje para la tarjeta
+- Sitio oficial: https://desayunosmananitas.com/
+- Instagram: https://www.instagram.com/desayunosmananitasoficial/
 
-- Cobertura: Cali, Jamundí, Ciudad del Campo, Yumbo y Candelaria
-- Horario de entrega: 5:30 a.m. – 11:00 a.m. y 2:00 p.m. – 4:30 p.m.
-- Pedidos: WhatsApp +57 304 523 6602
-- Instagram: @desayunosmananitasoficial
+## Desayunos disponibles
 
-## Catálogo de productos
+<!-- catalogo:inicio -->
+21 desayunos disponibles, de $75.000 a $350.000 COP más domicilio. Actualizado: 2026-12-24.
 
-Ofrecemos 21 opciones de desayuno organizadas en categorías:
+### [Mini Brunch](https://desayunosmananitas.com/productos/mini-brunch/)
 
-### Categoría Clásico / Económico (hasta $120.000 COP)
-- **Mini Brunch** ($75.000): Sándwich de croissant, bebida natural, parfait con yogurt, cupcake
-- **Petit Brunch** ($100.000): Sándwich de croissant, parfait, brownie, cupcake decorado
-- **Brunch Capítulo de Amor** ($100.000): Croissant, parfait, bebida, brownie, cupcake
+- Precio: $75.000 COP, más domicilio
+- Ideal para: Cumpleaños, Agradecimientos, Un detalle porque sí
+- Incluye: Sándwich de Croissant con jamón, queso mozzarella, lechuga y dip de la casa; Bebida natural; Parfait con yogurt natural fruta y granola y cuchara; Cupcake
+- Decoración: Caja decorativa con tapa de acetato, tarjeta y tag
 
-### Categoría Especial ($120.000 – $230.000 COP)
-- **Royal Brunch** ($150.000): Croissant, parfait, brownie, crepes con fruta
-- **Brunch Coquette Clásico** ($140.000): Mini torta vintage coquette, alfajores, parfait
-- **Brunch Le Petit Waffle** ($150.000): Waffle belga, parfait, bebida, brownie
-- **Brunch Oliva** ($160.000): Croissant, parfait, bebida, brownie, waffle
-- **Brunch Mes Amies** ($195.000): Croissant, parfait, waffle, flores, brownie
-- **Brunch Chic** ($210.000): Croissant, parfait, waffle, flores, brownie, torta personal
-- **Brunch Aventure Matinale** ($150.000): Torre de waffles, bebida, mix de fruta, cupcake, gomitas — desayuno infantil temático
+### [Petit Brunch](https://desayunosmananitas.com/productos/petit-brunch/)
 
-### Categoría Premium (más de $230.000 COP)
-- **Brunch Amélie** ($220.000): Croissant, parfait, waffle, flores, brownie, torta, prensa francesa
-- **Brunch Chérie** ($245.000): Croissant, parfait, waffle, flores, brownie, torta, vino
-- **Brunch Clasicc** ($250.000): Charcutería, parfait, waffle, flores, brownie, torta, vino
-- **Brunch Amor de Película** ($250.000): Charcutería, parfait, waffle, flores, rosas, brownie, torta
-- **Brunch Premium** ($270.000): Charcutería, parfait, waffle, rosas, brownie, torta personal, vino
-- **Brunch Criollo Chic** ($275.000): Calentado criollo, parfait, chicharrón, arepa, bebida caliente
-- **Brunch Dulce Amanecer** ($280.000): Charcutería, parfait, waffle, rosas, brownie, torta, vino rosé
-- **Brunch Coquette** ($290.000): Mini torta coquette premium, alfajores, parfait, rosas, vino
-- **Brunch Je t'aime** ($280.000): Bagel artesanal, parfait, waffle, rosas, torta vintage, prensa francesa, vino
-- **Brunch Expreso de Amor** ($350.000): Charcutería premium, parfait, waffle, rosas, torta, vino, flores
-- **Brunch le Petit Trésor** ($290.000): Desayuno premium con decoración alusiva según la ocasión
+- Precio: $100.000 COP, más domicilio
+- Ideal para: Cumpleaños, Grados, Un detalle para compartir
+- Incluye: Wrap de huevitos, jamón, queso mozzarella y salami; Bebida natural o café en leche; 3 waffles con fruta y sirope; Cupcake; Parfait con yogurt natural fruta y granola
+- Decoración: Caja de madera decorativa, servilleta y cubiertos, 1 globo en helio, tarjeta y tag
 
-## Edición especial Día del Niño 2026 (finalizada)
+### [Brunch Capítulo de Amor](https://desayunosmananitas.com/productos/brunch-capitulo-de-amor/)
 
-El 25 de abril de 2026 celebramos el Día del Niño con cuatro desayunos temáticos: Princesa Peach: Dulce Galaxy, Galaxy Girl: Nivel Estrella, Nivel 1: Aventura Mario y Power Up Bros: Desayuno Pro.
+- Precio: $100.000 COP, más domicilio
+- Ideal para: Cumpleaños de mamá, Día de la Madre
+- Incluye: Sándwich con jamón, queso sabana de Alpina, vegetales y dip de la casa; Bebida natural o café en leche; Mini charcutero; Cupcake; Parfait con yogurt natural fruta y granola; Bowl con waffles, fruta y sirope
+- Decoración: Caja decorativa tipo libro, 2 globos en helio
+- Nota: Desayuno exclusivo para un día especial o cumpleaños de Mamá
 
-## Edición especial Día de la Madre 2026 · Un Jardín Para Ella (finalizada)
+### [Brunch Coquette](https://desayunosmananitas.com/productos/brunch-coquette-clasico/)
 
-El 10 de mayo de 2026 celebramos el Día de la Madre con la colección **Un Jardín Para Ella**. Cuatro desayunos temáticos exclusivos para mamá, con cajas decorativas florales, llavero crochet en forma de rosa y presentaciones en bandeja de madera con corazón.
+- Precio: $140.000 COP, más domicilio
+- Ideal para: Cumpleaños de una amiga, Regalo para ella
+- Incluye: Sándwich de wafles con huevitos jamon queso y vegetales; Bebida natural; Mini Parfait con yogurt natural fruta y granola y cuchara; Mix platanitos Manitoba
+- Decoración: Canastilla organizadora metálica dorada con mantelito, moño decorativo, botella de agua de vidrio estilo coquette, tarjeta y tag
+- Nota: Exclusivo para mujeres
 
-- **Esencia que Florece** ($100.000): Sándwich croissant, bebida natural, galleta de flor, mix de fresones y uvas, llavero crochet, buzón de cristal con florecitas
-- **Legado que Florece** ($130.000): Sándwich croissant, parfait, mini charcutero, galleta de flor, llavero crochet, caja pirámide y 2 globos en helio
-- **Tu Amor Permanece** ($180.000): Sándwich pan artesanal, waffles, parfait, termo personalizado, ramillete de flores, bandeja de madera con corazón y globo burbuja
-- **Amor Eterno** ($300.000): Sándwich artesanal con charcutería en microcerámica, parfait, torta artesanal de frutos rojos, tetera cerámica, bandeja corazón grande y 3 globos personalizados
+### [Royal Brunch](https://desayunosmananitas.com/productos/royal-brunch/)
 
-## Edición especial Día del Padre 2026 · Papá es mi Campeón (finalizada)
+- Precio: $150.000 COP, más domicilio
+- Ideal para: Cumpleaños, Aniversarios, Día de la Madre
+- Incluye: Wrap de huevitos, jamón, queso mozzarella y salami; Bebida natural y caliente; Bowl con mix de frutas; Cupcake; Waffles con fruta, sirope o chocolate Hershey's; Copa de cristal con parfait Yogurt griego granola y fruta
+- Decoración: Bandeja de madera con mantelito de satín, ramillete de astromelias, cubiertos, tarjeta y tag, 2 globos en helio
 
-El 21 de junio de 2026 celebramos el Día del Padre con la colección **Papá es mi Campeón**. Tres desayunos temáticos con picadas, bebidas y decoración alusiva al deporte y al campeonato.
+### [Brunch le Petit Waffle](https://desayunosmananitas.com/productos/brunch-le-petit-waffle/)
 
-- **El Número 10** ($100.000): Tamal valluno con 2 arepas, bebida natural, manzana verde, chocolate, vaso Mug alusivo al Día del Padre — caja decorativa, tarjeta y tag
-- **Legado de Campeón** ($170.000): Picada con costilla de cerdo, arepas, papa y tomate, tablita con empanadas y chorizos, Cerveza Coronita, manzana verde, vaso termo en acero inoxidable — caja decorativa con mantelito, globo burbuja, tarjeta y tag
-- **La Copa del Honor** ($230.000): Picada con costilla de cerdo y carne de res, arepas y papa, bowl con jamón y queso Sabana de Alpina, uchuvas y uvas, jugo natural, Cerveza Corona con destapador alusivo, vaso Termo en acero inoxidable — caja decorativa, mantelito, globo burbuja y 3 globos en helio, tarjeta y tag
+- Precio: $150.000 COP, más domicilio
+- Ideal para: Cumpleaños, Amantes de los waffles
+- Incluye: Wrap de huevitos, jamón, queso mozzarella y salami; Bebida natural y caliente; Bowl con mix de frutas; Torre de waffles con fruta sirope o chocolate hersheys
+- Decoración: Bandeja de madera con mantel de satín, plato de cerámica, ramillete de astromelias, tarjeta, tag, 2 globos en helio y cubierto
 
-## Edición especial Amor y Amistad 2026 (finalizada)
+### [Brunch Aventure Matinale](https://desayunosmananitas.com/productos/brunch-aventure-matinale/)
 
-Del 18 al 20 de septiembre de 2026 celebramos el Día del Amor y la Amistad. A diferencia de las otras ediciones, **no son productos nuevos**: el cliente escoge cualquier desayuno del catálogo y se decora alusivo a la ocasión (caja o bandeja temática, tarjeta y tag, detalles en tonos rosa/rojo). En el home se muestra como una galería de fotos de desayunos ya decorados, con un botón que lleva directo al catálogo para elegir y personalizar.
+- Precio: $150.000 COP, más domicilio
+- Ideal para: Cumpleaños infantiles, Día del Niño
+- Incluye: torre de waffles con jamon, queso y sirope; Bebida natural o milo; Mix de fruta; Cupcake; Gomitas; Gelatina y alpinito
+- Decoración: Bandeja de madera con mantel de satín escenario infantil ( tu escoges el personaje favorito), 2 globos en helio globo burbuja y cubiertos
+
+### [Brunch Oliva](https://desayunosmananitas.com/productos/brunch-oliva/)
+
+- Precio: $160.000 COP, más domicilio
+- Ideal para: Cumpleaños, Regalo para él o para ella, Felicitaciones
+- Incluye: Sándwich de Croissant con jamón, queso mozzarella, lechuga y dip de la casa; Bebida natural y caliente; Bowl con mix de frutas; Waffles con fruta y sirope; Copa de cristal con parfait de yogurt griego, granola y frutas
+- Decoración: Bandeja de madera con mantel de satín, plato de cerámica, tarjeta y tag, 3 globos en helio y cubiertos
+
+### [Brunch Mes Amies](https://desayunosmananitas.com/productos/brunch-mes-amies/)
+
+- Precio: $195.000 COP, más domicilio
+- Ideal para: Cumpleaños de una amiga, Aniversarios, Regalos con foto
+- Incluye: Wrap de huevitos, jamón, queso mozzarella y salami; Bebida natural y caliente; Bowl con mix de frutas; Waffles con fruta, sirope o chocolate Hershey's; Copa de cristal con parfait de yogurt griego, granola y frutas; Cajita de alfajores; Mini torta vintage
+- Decoración: Bandeja de madera con mantel de satín, ramillete de astromelias, 3 globos en helio, portarretrato + impresión de foto, tarjeta y tag, cubiertos
+
+### [Brunch Chic](https://desayunosmananitas.com/productos/brunch-chic/)
+
+- Precio: $210.000 COP, más domicilio
+- Ideal para: Cumpleaños, Aniversarios
+- Incluye: Wrap de huevitos, jamón, queso mozzarella y salami; Bebida natural y caliente; Bowl en ceramica con mix de frutas; Copa de cristal con parfait de yogurt griego, granola y frutas; Mini torta vintage personal; Waffles con fruta, sirope o chocolate Hershey's; Cajita con alfajores
+- Decoración: Bandeja de madera con mantel de satín, ramillete de astromelias, tarjeta, tag, 3 globos en helio y cubiertos
+
+### [Brunch Amélie](https://desayunosmananitas.com/productos/brunch-amelie/)
+
+- Precio: $220.000 COP, más domicilio
+- Ideal para: Cumpleaños, Amantes del café, Día de la Madre
+- Incluye: Wrap de huevitos, jamón, queso mozzarella y salami; Bebida natural y caliente; Mix de frutas frescas; Cupcake; Copa de cristal con parfait de yogurt griego, granola y frutas; Waffles con fruta, sirope o chocolate Hershey's
+- Decoración: Bandeja de madera con mantel de satín, vaso termo para café, ramillete de astromelias, tarjeta y tag, 3 globos en helio, cubierto
+
+### [Brunch Chérie](https://desayunosmananitas.com/productos/brunch-cherie/)
+
+- Precio: $245.000 COP, más domicilio
+- Ideal para: Aniversarios, San Valentín, Amor y Amistad
+- Incluye: Plato en microcerámica con wrap de huevitos, jamón, queso, maicitos y vegetales frescos; Bebida natural y caliente; Bowl en cerámica con mix de frutas frescas; Waffles con fruta, sirope o chocolate Hershey's; Torta Vintage; Copa de cristal con parfait de yogurt griego, granola y frutas
+- Decoración: Bandeja redonda de madera con mantel de satín, botella de vino rosado, 4 globos en helio, tarjeta y tag, cubiertos
+
+### [Brunch Clasicc](https://desayunosmananitas.com/productos/brunch-clasicc/)
+
+- Precio: $250.000 COP, más domicilio
+- Ideal para: Aniversarios, Cumpleaños de mi pareja, Día de la Madre
+- Incluye: Wrap de huevitos, jamón, queso mozzarella y salami; Bebida natural y caliente; Copa de cristal con parfait de yogurt griego, granola premium y fruta; Waffles con fruta, sirope o chocolate Hershey's; Torta Vintage; Mix de frutas; Bowl de Charcutería
+- Decoración: Bandeja de madera con mantel de satín, ramillete de rosas (20–25), tarjeta y tag, 3 globos en helio, cubiertos
+
+### [Brunch Amor de Película](https://desayunosmananitas.com/productos/brunch-amor-de-pelicula/)
+
+- Precio: $250.000 COP (sin libro de citas: $210.000), más domicilio
+- Ideal para: Aniversarios, San Valentín, Amor y Amistad
+- Incluye: Sándwich de Croissant con jamón, queso mozzarella, lechuga y dip de la casa; Bebida natural y caliente; Sangría de vino tinto; Waffles con fruta, sirope o chocolate Hershey's; Parfait de yogurt griego, granola artesanal y fruta; Torta vintage
+- Decoración: Bandeja de madera con mantelito, libro de citas, tarjeta y tag, taza de cerámica y platico, tapa de cristal, 3 globos en helio
+
+### [Brunch Premium](https://desayunosmananitas.com/productos/brunch-premium/)
+
+- Precio: $270.000 COP, más domicilio
+- Ideal para: Aniversarios, Cumpleaños especiales, Regalo para él
+- Incluye: Baguette artesanal con arándanos, jamón de pavo, queso Gouda, lechuga y dip de la casa; Waffle con fruta y sirope; Omelette con jamón, queso mozzarella, vegetales y especias; Copa de cristal con parfait de yogurt griego, granola y frutas; Cajita de alfajores
+- Decoración: Bandeja tipo mesa de madera con mantel de satín, portarretrato, botella de vino tinto, 3 globos en helio, tarjeta y tag, cubiertos
+
+### [Brunch Criollo Chic](https://desayunosmananitas.com/productos/brunch-criollo-chic/)
+
+- Precio: $275.000 COP, más domicilio
+- Ideal para: Cumpleaños, Día del Padre, Quien prefiere lo salado
+- Incluye: Chicharrón, arepas y 2 chorizos; Bebida caliente + te Hatsu; Wrap de huevos y chorizo; Copa de cristal con parfait de yogurt griego, granola y frutas; Torta artesanal; bowl de Charcutería
+- Decoración: Ramillete de hortensias, Termo de café, bandeja de madera con mantel de satín, cubiertos, tarjeta y tag, 3 globos en helio
+
+### [Brunch Dulce Amanecer](https://desayunosmananitas.com/productos/brunch-dulce-amanecer/)
+
+- Precio: $280.000 COP, más domicilio
+- Ideal para: Día de la Madre, Cumpleaños de mamá, Regalo para la abuela
+- Incluye: Sándwich de Croissant con jamón, queso mozzarella, lechuga y dip de la casa; Bebida natural y caliente; Mini charcutero; Cupcake; Bowl Parfait con yogurt griego; Waffles con fruta y sirope
+- Decoración: Plato de cerámica y taza de café, tetera, tarjeta y tag, bandeja de madera con mantel de satín, cubiertos, globo burbuja + globos en helio
+
+### [Brunch Je t'aime](https://desayunosmananitas.com/productos/brunch-je-taime/)
+
+- Precio: $280.000 COP, más domicilio
+- Ideal para: Aniversarios, San Valentín, Cumpleaños de mi pareja
+- Incluye: omellet con jamon queso y vegetales 1 croissan; Bebida natural o caliente; Bowl con waffles fruta y sirope; Copa de cristal con parfait de yogurt griego, granola y fruta; Tortera de cristal con galletas artesanales o alfajores; Vaso de vidrio con tapa de bambu y pitillo con jugo natural
+- Decoración: portarretrato, mesa de madera con mantelito, cubiertos, tarjeta y tag, globos en helio
+
+### [Brunch Coquette premium](https://desayunosmananitas.com/productos/brunch-coquette/)
+
+- Precio: $290.000 COP, más domicilio
+- Ideal para: Aniversarios, San Valentín, Regalo para ella
+- Incluye: Wrap de maicitos, jamón, queso mozzarella y huevitos revueltos; Bebida natural o caliente; Mix de frutas en bowl de cerámica (el Bowl que tengamos disponible); Copa de cristal con parfait de yogurt griego, granola y fruta, con mermelada artesanal; Dos waffles con sirope y frutas frescas; Galleta decorada
+- Decoración: Set de taza y plato en diseño de corazón, bandeja de madera con mantel de satín, tarjeta y tag, ramillete de rosas, opcional: pulserita artesanal como recuerdo
+
+### [Brunch le Petit Trésor](https://desayunosmananitas.com/productos/brunch-le-petit-tresor/)
+
+- Precio: $290.000 COP, más domicilio
+- Ideal para: Cumpleaños, 15 años, Regalo para ella
+- Incluye: Wrap de filete de pollo, jamón, queso mozzarella y vegetales; Bebida natural; Copa de cristal con parfait de yogurt griego, granola premium y fruta; Panqueque con fruta fresa melocoton y chocolate; Mix de fruta; copcake o alfajore
+- Decoración: Bandeja de madera con mantel de satín, plato de cristal, joyerito, tarjeta y tag, 2 globos en helio globo burbuja y cubiertos
+
+### [Brunch Expreso de Amor](https://desayunosmananitas.com/productos/brunch-kk/)
+
+- Precio: $350.000 COP, más domicilio
+- Ideal para: Aniversarios, Pedidas de mano, Amantes del café
+- Incluye: Wrap de huevitos, jamón, queso mozzarella y salami; Capuccino; Charcutería; Waffles con fruta y sirope; Copa de cristal con parfait de yogurt griego, granola y fruta; Torta personal Vintage; Bolsa café Oma
+- Decoración: Rosas (20–25) y jarrón, prensa francesa, bandeja de madera con mantel de satín y cubierto, tarjeta personalizada, tag y pincho, globos en helio
+<!-- catalogo:fin -->
+
+## Ediciones de temporada
+
+Para el Día del Niño, Día de la Madre, Día del Padre y Amor y Amistad preparamos ediciones especiales. Las de 2026 ya terminaron y no se pueden pedir. En cualquier época, los desayunos del catálogo se decoran según la ocasión.
 
 ## Métodos de pago
 
@@ -86,45 +190,8 @@ Nequi, transferencia bancaria Bancolombia. El pago se confirma antes de preparar
 
 **¿En qué horario entregan?** De 5:30 a.m. a 11:00 a.m. y de 2:00 p.m. a 4:30 p.m. Tú eliges la hora exacta.
 
-## Páginas del sitio
+## Más información
 
-- [Inicio](https://www.desayunosmananitas.com/)
-- [Catálogo completo](https://www.desayunosmananitas.com/#catalogo)
-- [Envíos y cobertura](https://www.desayunosmananitas.com/#envios)
-- [Sobre nosotros](https://www.desayunosmananitas.com/#nosotros)
-- [Preguntas frecuentes](https://www.desayunosmananitas.com/#faq)
-
-## Páginas de producto
-
-- [Mini Brunch](https://www.desayunosmananitas.com/productos/mini-brunch/)
-- [Petit Brunch](https://www.desayunosmananitas.com/productos/petit-brunch/)
-- [Brunch Capítulo de Amor](https://www.desayunosmananitas.com/productos/brunch-capitulo-de-amor/)
-- [Royal Brunch](https://www.desayunosmananitas.com/productos/royal-brunch/)
-- [Brunch Coquette Clásico](https://www.desayunosmananitas.com/productos/brunch-coquette-clasico/)
-- [Brunch Le Petit Waffle](https://www.desayunosmananitas.com/productos/brunch-le-petit-waffle/)
-- [Brunch Oliva](https://www.desayunosmananitas.com/productos/brunch-oliva/)
-- [Brunch Mes Amies](https://www.desayunosmananitas.com/productos/brunch-mes-amies/)
-- [Brunch Chic](https://www.desayunosmananitas.com/productos/brunch-chic/)
-- [Brunch Amélie](https://www.desayunosmananitas.com/productos/brunch-amelie/)
-- [Brunch Chérie](https://www.desayunosmananitas.com/productos/brunch-cherie/)
-- [Brunch Clasicc](https://www.desayunosmananitas.com/productos/brunch-clasicc/)
-- [Brunch Amor de Película](https://www.desayunosmananitas.com/productos/brunch-amor-de-pelicula/)
-- [Brunch Premium](https://www.desayunosmananitas.com/productos/brunch-premium/)
-- [Brunch Criollo Chic](https://www.desayunosmananitas.com/productos/brunch-criollo-chic/)
-- [Brunch Dulce Amanecer](https://www.desayunosmananitas.com/productos/brunch-dulce-amanecer/)
-- [Brunch Coquette](https://www.desayunosmananitas.com/productos/brunch-coquette/)
-- [Brunch Je t'aime](https://www.desayunosmananitas.com/productos/brunch-je-taime/)
-- [Brunch Expreso de Amor](https://www.desayunosmananitas.com/productos/brunch-kk/)
-- [Brunch le Petit Trésor](https://www.desayunosmananitas.com/productos/brunch-le-petit-tresor/)
-- [Brunch Aventure Matinale](https://www.desayunosmananitas.com/productos/brunch-aventure-matinale/)
-- [Esencia que Florece — Día de la Madre](https://www.desayunosmananitas.com/productos/esencia-que-florece/)
-- [Legado que Florece — Día de la Madre](https://www.desayunosmananitas.com/productos/legado-que-florece/)
-- [Tu Amor Permanece — Día de la Madre](https://www.desayunosmananitas.com/productos/tu-amor-permanece/)
-- [Amor Eterno — Día de la Madre](https://www.desayunosmananitas.com/productos/amor-eterno/)
-- [Princesa Peach: Dulce Galaxy — Día del Niño](https://www.desayunosmananitas.com/productos/princesa-peach-dulce-galaxy/)
-- [Galaxy Girl: Nivel Estrella — Día del Niño](https://www.desayunosmananitas.com/productos/galaxy-girl-nivel-estrella/)
-- [Nivel 1: Aventura Mario — Día del Niño](https://www.desayunosmananitas.com/productos/nivel-1-aventura-mario/)
-- [Power Up Bros: Desayuno Pro — Día del Niño](https://www.desayunosmananitas.com/productos/power-up-bros-desayuno-pro/)
-- [El Número 10 — Día del Padre](https://www.desayunosmananitas.com/productos/el-numero-10/)
-- [Legado de Campeón — Día del Padre](https://www.desayunosmananitas.com/productos/legado-de-campeon/)
-- [La Copa del Honor — Día del Padre](https://www.desayunosmananitas.com/productos/la-copa-del-honor/)
+- [Catálogo completo](https://desayunosmananitas.com/#catalogo)
+- [Envíos y cobertura](https://desayunosmananitas.com/#envios)
+- [Preguntas frecuentes](https://desayunosmananitas.com/#faq)
