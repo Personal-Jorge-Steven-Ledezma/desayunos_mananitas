@@ -355,12 +355,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.15s ease;
   display: block;
 }
 
-.gallery-main:hover .gallery-main-img {
-  transform: scale(1.03);
+@media (hover: hover) {
+  .gallery-main:hover .gallery-main-img { transform: scale(1.03); }
 }
 
 /* Flechas de navegación */
@@ -712,11 +712,20 @@
 @media (max-width: 899px) {
   .pdp { padding: 94px 16px 48px; }
   .pdp-crumbs { margin-bottom: 12px; }
-  .pdp-top { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .pdp .gallery-main { aspect-ratio: 1; }
+  .pdp-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
   /* Una sola fila deslizable: el precio queda más arriba */
   .pdp .gallery-thumbs { flex-wrap: nowrap; overflow-x: auto; padding: 4px; scrollbar-width: none; }
   .pdp .gallery-thumb { width: 60px; height: 60px; }
-  .pdp-details { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 40px; }
+  .pdp-details { gap: 16px; margin-top: 40px; }
   .pdp-card { padding: 24px 20px; }
+}
+
+@media (max-width: 679px) {
+  .pdp-top, .pdp-details { grid-template-columns: minmax(0, 1fr); }
+  .pdp-top { gap: 24px; }
+  .pdp .gallery-main { aspect-ratio: 1; max-height: 440px; }
+}
+@media (min-width: 680px) and (max-width: 899px) {
+  .product-related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .related-card-footer { flex-wrap: wrap; gap: 4px 8px; }
 }

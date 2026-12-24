@@ -712,7 +712,7 @@
   padding: 0 24px;
 }
 .faq-item.open .faq-answer {
-  max-height: 300px;
+  max-height: 480px;
   padding: 0 24px 20px;
 }
 .faq-answer p {

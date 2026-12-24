@@ -230,7 +230,8 @@
 
   function resetAuto() {
     clearInterval(autoTimer);
-    if (visible.length > 1) {
+    // Sin rotación automática para quien pidió menos movimiento; los puntos siguen sirviendo
+    if (visible.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       autoTimer = setInterval(() => goTo(current + 1), 6000);
     }
   }
@@ -242,6 +243,10 @@
   buildDots();
   renderSeason(visible[0], true);
   resetAuto();
+
+  // Pausa mientras se lee o se navega con teclado
+  ['mouseenter', 'focusin'].forEach(e => banner.addEventListener(e, () => clearInterval(autoTimer)));
+  ['mouseleave', 'focusout'].forEach(e => banner.addEventListener(e, resetAuto));
 
   // Cerrar
   document.getElementById('seasonalClose').addEventListener('click', () => {
@@ -256,6 +261,7 @@
     } else {
       banner.style.display = 'none';
       banner.classList.remove('is-on'); // el hero recupera el espacio del menú
+      visible.length = 0; // al salir el cursor no se reinicia la rotación
       clearInterval(autoTimer);
       clearInterval(countdownInterval);
     }

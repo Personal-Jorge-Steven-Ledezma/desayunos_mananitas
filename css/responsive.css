@@ -231,3 +231,8 @@
   .features-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hero-photo { aspect-ratio: 2 / 1; }
 }
+
+/* Celulares muy angostos: la frase de la tarjeta se lee completa */
+@media (max-width: 345px) {
+  .card-summary { display: block; }
+}

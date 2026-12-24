@@ -111,12 +111,19 @@ document.addEventListener('DOMContentLoaded', () => {
     current = (idx + photos.length) % photos.length;
 
     if (galleryMainImg) {
-      galleryMainImg.style.opacity = '0';
-      setTimeout(() => {
-        galleryMainImg.removeAttribute('srcset');
-        galleryMainImg.src = photos[current];
-        galleryMainImg.style.opacity = '1';
-      }, 150);
+      // Cambia cuando la foto nueva ya cargó: así no reaparece la anterior ni queda en blanco
+      const target = current;
+      const next = new Image();
+      next.onload = next.onerror = () => {
+        if (target !== current) return;
+        galleryMainImg.style.opacity = '0';
+        setTimeout(() => {
+          galleryMainImg.removeAttribute('srcset');
+          galleryMainImg.src = photos[current];
+          galleryMainImg.style.opacity = '1';
+        }, 150);
+      };
+      next.src = photos[target];
     }
 
     if (galleryIdx) galleryIdx.textContent = current + 1;
@@ -124,12 +131,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     thumbs.forEach((t, i) => {
       t.classList.toggle('active', i === current);
-      if (i === current) t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      // Mueve solo la fila de miniaturas, nunca la página
+      if (i === current) {
+        const row = t.parentElement;
+        const left = t.offsetLeft - row.offsetLeft - (row.clientWidth - t.offsetWidth) / 2;
+        row.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
     });
   }
-
-  // Transición suave en la imagen principal
-  if (galleryMainImg) galleryMainImg.style.transition = 'opacity 0.15s ease';
 
   // Miniaturas
   thumbs.forEach(t => t.addEventListener('click', () => goTo(+t.dataset.idx)));

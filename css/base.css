@@ -66,17 +66,9 @@ button, select { font-family: inherit; }
   from { opacity:0; transform: translateY(40px); }
   to { opacity:1; transform: translateY(0); }
 }
-@keyframes floatIn {
-  from { opacity:0; transform: scale(0.95) translateY(20px); }
-  to { opacity:1; transform: scale(1) translateY(0); }
-}
 @keyframes pulse {
   0%,100% { transform: scale(1); }
   50% { transform: scale(1.05); }
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
 }
 @keyframes bobble {
   0%,100% { transform: translateY(0); }
@@ -95,6 +87,13 @@ button, select { font-family: inherit; }
 .fade-up.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Respuesta al toque: en celular no hay hover que confirme la pulsación */
+.card-order:active, .btn-wa-product:active, .btn-wa-hero:active, .sticky-wa-btn:active,
+.filter-btn:active, .btn-primary:active, .related-catalog-btn:active {
+  transform: scale(0.97) !important;
+  transition-duration: 0.08s !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
